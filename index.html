@@ -12482,7 +12482,11 @@ if(typeof mostrarResolucao==='function'){
 document.body.classList.toggle('sk',skinAtiva());
 prepararCabecalho();
 if(!cur)home();
-abertura();
+/* Link direto para um módulo: .../MathLab/#funcafim abre o módulo (usado pelos materiais do Aulas Visuais). */
+function idDoLink(){const h=String(location.hash||'').replace(/^#\/?(modulo=)?/,'');return /^[a-z0-9_]{1,40}$/.test(h)&&MODS.some(m=>m.id===h)?h:''}
+const dl=idDoLink();
+if(dl){try{abrir(dl)}catch(e){console.warn('link direto',e)}}else abertura();
+addEventListener('hashchange',()=>{const i=idDoLink();if(i&&(!cur||cur.id!==i)){try{abrir(i)}catch(e){}}});
 window.__skin={aplicar,abrirAda};
 }catch(e){console.warn('Skin v2 desativada por erro:',e);try{document.body.classList.remove('sk')}catch(_){}}
 })();
