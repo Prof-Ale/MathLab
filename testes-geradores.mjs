@@ -1357,6 +1357,36 @@ const CONF = {
     return igual(certo(q), `fica ${circ ? k : k * k} vezes maior`);
   }
 };
+Object.assign(CONF, {
+  'group:ml-qg-nat-place-value-compose-v1': q => { const m=q.q.match(/com (\d+) milhares, (\d+) centenas, nenhuma dezena e (\d+) unidades/);return igualNum(pt(certo(q)),+m[1]*1000 + +m[2]*100 + +m[3]); },
+  'group:ml-qg-nat-place-value-decompose-v1': q => { const n=pt(q.q.match(/Decomponha ([\d.]+)/)[1]),parts=certo(q).split(' + ').map(Number);return igualNum(parts.reduce((a,b)=>a+b,0),n); },
+  'group:ml-qg-nat-natural-order-line-OBJ-002': q => { const m=q.q.match(/A está em (\d+) e B em (\d+)/),a=+m[1],b=+m[2];return igual(certo(q),`${a} ${a<b?'<':'>'} ${b}`); },
+  'group:ml-qg-fraction-order-line-OBJ-005': q => { const m=q.q.match(/A = (\d+)\/(\d+) e B = (\d+)\/(\d+)/),a=+m[1]/+m[2],b=+m[3]/+m[4];return igual(certo(q),`${m[1]}/${m[2]} ${a<b?'<':'>'} ${m[3]}/${m[4]}`); },
+  'group:ml-qg-decimal-measure-line-OBJ-009': q => { const m=q.q.match(/medidas são ([\d,]+) \w+ e ([\d,]+)/),a=pt(m[1]),b=pt(m[2]);return igual(certo(q),`${m[1]} ${a<b?'<':'>'} ${m[2]}`); },
+  'group:ml-qg-rational-representation-line-OBJ-017': q => { const m=q.q.match(/A = (\d+)\/(\d+) e B = ([\d,]+)/);return Math.abs(+m[1]/+m[2]-pt(m[3]))<1e-9&&/mesma posição/.test(certo(q))?null:'fração e decimal não representam o mesmo ponto'; },
+  'group:ml-qg-poligonos-attributes-OBJ-012': q => { const n=+q.q.match(/tem (\d+) lados/)[1];return new RegExp(`polígono de ${n} lados`).test(certo(q))?null:`classificação não corresponde a ${n} lados`; },
+  'group:ml-qg-poligonos-regularity-OBJ-012': q => { const regular=/todos os lados e todos os ângulos congruentes/.test(q.q);return igual(certo(q),regular?'sim, é regular':'não, é irregular'); },
+  'group:ml-qg-solidos-net-association-OBJ-013': q => { const type=q.q.match(/formar um (.+)\?/)[1],answer=certo(q),ok=type==='cubo'?/seis quadrados congruentes/.test(answer):type==='prisma triangular'?/três retângulos e dois triângulos congruentes/.test(answer):/um quadrado e quatro triângulos/.test(answer);return ok?null:`planificação incompatível com ${type}`; },
+  'group:ml-qg-decimal-measure-division-OBJ-010': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-rational-measure-operations-OBJ-040': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-rational-measure-operations-OBJ-060': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-variable-dependence-OBJ-020': q => { const m=q.q.match(/y = (\d+)x \+ (\d+).*x = (\d+)/),expect=+m[1]*+m[3]+ +m[2];return igualNum(pt(certo(q)),expect); },
+  'group:ml-qg-variable-vs-unknown-OBJ-020': q => igual(certo(q),'A variável pode assumir valores diferentes; a incógnita é o valor que satisfaz a equação.'),
+  'group:ml-qg-coordinate-general-area-OBJ-028': q => { const m=q.q.match(/bases paralelas (\d+) e (\d+) unidades e altura (\d+)/);return igualNum(pt(certo(q)),(+m[1]+ +m[2])*+m[3]/2); },
+  'group:ml-qg-area-formula-derivation-OBJ-057': q => { const m=q.q.match(/base (\d+) e altura (\d+)/);return igualNum(Number(certo(q).match(/= (\d+)\.$/)[1]),+m[1]*+m[2]); },
+  'group:ml-qg-map-route-grid-OBJ-034': q => { const m=q.q.match(/parte de \((\d+),(\d+)\), anda (\d+) quadras para leste e (\d+) para norte/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
+  'group:ml-qg-map-aerial-view-OBJ-034': q => { const m=q.q.match(/escola fica \d+ quadras ao (norte|sul|leste|oeste) da praça/),opp={norte:'sul',sul:'norte',leste:'oeste',oeste:'leste'}[m[1]];return igual(certo(q),opp); },
+  'group:ml-qg-coordinate-displacement-OBJ-035': q => { const m=q.q.match(/P = \((\d+), (\d+)\) se desloca (\d+) unidades.* e (\d+) no sentido positivo de y/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
+  'group:ml-qg-polygon-perimeter-coordinate-OBJ-035': q => { const m=q.q.match(/vértices \(0,0\), \((\d+),0\) e \(\d+,(\d+)\).*mede aproximadamente ([\d,]+)/),a=+m[1],h=+m[2],hyp=pt(m[3]);return igualNum(pt(certo(q)),a+h+hyp,0.011); },
+  'group:ml-qg-orthographic-projection-OBJ-058': q => { const m=q.q.match(/alturas (\d+), (\d+), (\d+)/);return igual(certo(q),`${m[1]}, ${m[2]}, ${m[3]}`); },
+  'group:ml-qg-orthographic-projection-OBJ-064': q => { const m=q.q.match(/alturas (\d+), (\d+), (\d+)/);return igual(certo(q),`${m[1]}, ${m[2]}, ${m[3]}`); },
+  'group:ml-qg-spatial-movement-OBJ-058': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
+  'group:ml-qg-spatial-movement-OBJ-064': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
+  'group:ml-qg-rate-process-OBJ-041': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
+  'group:ml-qg-rate-process-OBJ-061': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
+  'group:ml-qg-index-algebra-model-OBJ-041': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); },
+  'group:ml-qg-index-algebra-model-OBJ-061': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); }
+});
 // Avalia o lado direito de uma função escrita como no app: "3x − 5", "−x² + 4x", "t" também vale como variável.
 const fnAval = (rhs, x) => Function('x', 'return ' + rhs.replace(/−/g, '-').replace(/[xt]²/g, '(x*x)').replace(/t/g, 'x').replace(/(\d)(?=[x(])/g, '$1*'))(x);
 function predDado(t) {
@@ -1372,7 +1402,7 @@ function predDado(t) {
   if ((m = t.match(/sair o número (\d+)/))) return n => n === +m[1];
   return null;
 }
-const achaConf = (mod, nivel, g) => CONF[`${mod}:${nivel}:${g}`] || CONF[`${mod}:*:${g}`] || CONF[`${mod}:${nivel}:*`] || CONF[`${mod}:*:*`] || null;
+const achaConf = (mod, nivel, g, groupId) => (groupId&&CONF[`group:${groupId}`]) || (groupId?null:(CONF[`${mod}:${nivel}:${g}`] || CONF[`${mod}:*:${g}`] || CONF[`${mod}:${nivel}:*`] || CONF[`${mod}:*:*`])) || null;
 
 // ---- 5. Verificações genéricas ----------------------------------------------
 const RE_RUIM = /(\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|^\s*$)/;
@@ -1446,6 +1476,21 @@ if (!mods.length) { console.error('Nenhum módulo encontrado com esse filtro.');
 let totalGer = 0, comConf = 0;
 const falhas = [], avisos = [];
 const porModulo = {};
+const groupIdsSeen = new Map();
+for (const m of mods) {
+  for (const [level, ids] of Object.entries(m.questionGroupIds || {})) {
+    const gens=m.gens?.[level]||[];
+    if (!Array.isArray(ids) || ids.length !== gens.length) falhas.push(`${m.id} N${level}: quantidade de IDs de grupos (${ids?.length||0}) difere dos geradores (${gens.length})`);
+    ids.forEach((groupId,i)=>{
+      if (!groupId) { falhas.push(`${m.id} N${level} gerador ${i+1}: ID estável ausente`); return; }
+      const map=m.questionGroupMappings?.[groupId];
+      if (!map || !map.objectiveIds?.length || !map.dimensionIds?.length || !map.bnccCodes?.length) falhas.push(`${m.id} N${level} ${groupId}: mapeamento curricular incompleto`);
+      const owner=groupIdsSeen.get(groupId);
+      if (owner && owner!==m.id) falhas.push(`${groupId}: ID duplicado entre ${owner} e ${m.id}`);
+      groupIdsSeen.set(groupId,m.id);
+    });
+  }
+}
 
 for (const m of mods) {
   porModulo[m.id] = { ger: 0, conf: 0, falhas: 0, avisos: 0, sim: 0 };
@@ -1453,14 +1498,16 @@ for (const m of mods) {
     if (!Array.isArray(arr)) continue;
     arr.forEach((fn, i) => {
       const g = i + 1, nome = `${m.id} N${nivel} gerador ${g}`;
-      const conf = achaConf(m.id, nivel, g);
+      const groupId=m.questionGroupIds?.[nivel]?.[i]||'';
+      const mapping=groupId?m.questionGroupMappings?.[groupId]:null;
+      const conf = achaConf(m.id, nivel, g, groupId);
       totalGer++; porModulo[m.id].ger++;
       if (conf) { comConf++; porModulo[m.id].conf++; }
       semear(nome);
       let dicasMin = 99; const f = [], enun = new Set(), lintVisto = new Set();
       for (let r = 0; r < RODADAS && f.length < 4; r++) {
         let q;
-        try { q = fn(); } catch (e) { f.push(`rodada ${r}: exceção: ${e.message}`); continue; }
+        try { q = fn(); if(q&&groupId){q.questionGroupId=groupId;q.objectiveIds=[...(mapping?.objectiveIds||[])];q.dimensionIds=[...(mapping?.dimensionIds||[])];q.bnccCodes=[...(mapping?.bnccCodes||[])];} } catch (e) { f.push(`rodada ${r}: exceção: ${e.message}`); continue; }
         const erros = validarQuestao(q, m);
         if (!erros.length && typeof q.q === 'string') {
           enun.add(q.q);
