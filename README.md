@@ -14,7 +14,7 @@ O MathLab é gratuito e continua sendo. Gratuito não quer dizer sem condições
 
 ## Assuntos disponíveis
 
-São 92 assuntos (54 do Ensino Fundamental II e 38 do Ensino Médio: 8 na 1ª EM, 12 na 2ª EM e 18 na 3ª EM), organizados pelos cinco eixos da BNCC. O ano indica a série em que o assunto aparece na tela inicial, e o filtro por série e por eixo ajuda a achar o que procura. A busca no topo encontra por nome, tema, série ou código BNCC, sem precisar de acento.
+São 95 assuntos, organizados pelos cinco eixos da BNCC. O ano indica a série em que o assunto aparece na tela inicial, e o filtro por série e por eixo ajuda a achar o que procura. A busca no topo encontra por nome, tema, série ou código BNCC, sem precisar de acento.
 
 **Números**
 * 6º, Números naturais e sistema posicional: Ordens, classes, valor posicional e comparação
@@ -226,6 +226,10 @@ MathLab/
 ├── revisao-core.js          # lógica da revisão espaçada (sem tela)
 ├── revisao.js               # camada aditiva: registra respostas e mostra "Para revisar hoje"
 ├── testes-geradores.mjs     # testes (opcional, só para desenvolvimento)
+├── testes-ptbr.mjs          # teste de regressão do formato pt-BR (vírgula decimal, plural, dízimas)
+├── ptbr-fmt.js              # formatador pt-BR genérico (fonte; cópia embutida no index.html)
+├── sync-ptbr.mjs            # copia o ptbr-fmt.js para dentro do index.html (--conferir só verifica)
+├── lib-carga-app.mjs        # carrega o app no Node para os testes
 ├── testes-arena.mjs         # testes da quantidade de questões da Arena
 ├── testes-revisao.mjs       # testes da revisão espaçada
 ├── LICENSE.md
@@ -284,7 +288,11 @@ Ele verifica a forma de cada questão, o texto (NaN, undefined, concordância), 
 
 A revisão espaçada tem testes próprios: `node testes-revisao.mjs`.
 
-Resultado na versão 1.6: 1059 geradores e 92 simuladores passaram, com 25 avisos de variedade de enunciado.
+O formato numérico em pt-BR tem teste próprio: `node testes-ptbr.mjs`. Ele confere o formatador `PT` (casos de `num`, `moeda`, `pct`, `q`, `auditar`, `normalizar`), que a cópia embutida no `index.html` é idêntica ao `ptbr-fmt.js` e varre todos os geradores procurando ponto decimal (`1.5%`, `R$ 31.5,00`), números longos (`9.333333333333334`), notação `e+25` e "1 horas". A varredura roda duas vezes: com a rede de segurança do `mk()` ligada e desligada (`--origem`), para provar que nenhum gerador depende dela. Opções: `--rodadas=N`, `--seed=N`, `--modulo=...`, `--origem`, `--verbose`.
+
+Regra para código novo: formate todo número que vai para o texto com `PT.num`, `PT.moeda`, `PT.pct`, `PT.graus` ou `PT.q`. Depois de mexer no `ptbr-fmt.js`, rode `node sync-ptbr.mjs`.
+
+Resultado atual: 1152 geradores e 95 simuladores passaram, com 25 avisos de variedade de enunciado.
 
 ## Limites conhecidos e próximos passos
 
