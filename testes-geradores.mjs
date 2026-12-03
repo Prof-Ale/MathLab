@@ -1374,7 +1374,7 @@ Object.assign(CONF, {
   'group:ml-qg-variable-vs-unknown-OBJ-020': q => igual(certo(q),'A variável pode assumir valores diferentes; a incógnita é o valor que satisfaz a equação.'),
   'group:ml-qg-coordinate-general-area-OBJ-028': q => { const m=q.q.match(/bases paralelas (\d+) e (\d+) unidades e altura (\d+)/);return igualNum(pt(certo(q)),(+m[1]+ +m[2])*+m[3]/2); },
   'group:ml-qg-area-formula-derivation-OBJ-057': q => { const m=q.q.match(/base (\d+) e altura (\d+)/);return igualNum(Number(certo(q).match(/= (\d+)\.$/)[1]),+m[1]*+m[2]); },
-  'group:ml-qg-map-route-grid-OBJ-034': q => { const m=q.q.match(/parte de \((\d+),(\d+)\), anda (\d+) quadras para leste e (\d+) para norte/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
+  'group:ml-qg-map-route-grid-OBJ-034': q => { const m=q.q.match(/parte de \((\d+),(\d+)\), anda (\d+) quadras? para leste e (\d+) para norte/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
   'group:ml-qg-map-aerial-view-OBJ-034': q => { const m=q.q.match(/escola fica \d+ quadras ao (norte|sul|leste|oeste) da praça/),opp={norte:'sul',sul:'norte',leste:'oeste',oeste:'leste'}[m[1]];return igual(certo(q),opp); },
   'group:ml-qg-coordinate-displacement-OBJ-035': q => { const m=q.q.match(/P = \((\d+), (\d+)\) se desloca (\d+) unidades.* e (\d+) no sentido positivo de y/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
   'group:ml-qg-polygon-perimeter-coordinate-OBJ-035': q => { const m=q.q.match(/vértices \(0,0\), \((\d+),0\) e \(\d+,(\d+)\).*mede aproximadamente ([\d,]+)/),a=+m[1],h=+m[2],hyp=pt(m[3]);return igualNum(pt(certo(q)),a+h+hyp,0.011); },
