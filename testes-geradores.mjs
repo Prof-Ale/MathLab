@@ -31,6 +31,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import PT from './ptbr-fmt.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -348,7 +349,8 @@ const l7Pi = (n, d) => { const g = l7G(n, d) || 1; n /= g; d /= g; return d === 
 // Cada função recebe a questão e devolve null se estiver certa, ou um texto explicando o erro.
 // Ela deve recalcular a resposta só a partir do enunciado, sem usar código do app.
 const certo = q => q.o[q.c];
-const igual = (got, esp) => (String(got) === String(esp) ? null : `resposta "${got}", esperado "${esp}"`);
+// O esperado é montado com números do JavaScript (8.75, "1 dias"); antes de comparar, vira pt-BR como o app escreve (8,75, "1 dia").
+const igual = (got, esp) => (String(got) === PT.normalizar(String(esp)) ? null : `resposta "${got}", esperado "${esp}"`);
 const igualNum = (got, esp, tol) => (perto(got, esp, tol) ? null : `resposta ${got}, esperado ${esp}`);
 
 
@@ -401,7 +403,7 @@ const CONF = {
   'prop:1:1': q => { const m = q.q.match(/^(\d+) .* custam R\$ (\d+),00/); return igualNum(pt(certo(q)), m[2] / m[1]); },
   'prop:1:2': q => { const m = q.q.match(/traz (\d+) .* em (\d+) pacotes/); return igualNum(pt(certo(q)), m[1] * m[2]); },
   'prop:2:1': q => { const m = q.q.match(/(\d+) \S+ com (\d+) .* em (\d+) /); return igualNum(pt(certo(q)), m[1] / m[2] * m[3]); },
-  'prop:2:2': q => { const m = q.q.match(/^(\d+) operários.* em (\d+) dias\. Em quantos dias (\d+) operários/); return igualNum(pt(certo(q)), m[1] * m[2] / m[3]); },
+  'prop:2:2': q => { const m = q.q.match(/^(\d+) operários.* em (\d+) dias\. Em quantos dias (\d+) operários?/); return igualNum(pt(certo(q)), m[1] * m[2] / m[3]); },
   'prop:2:4': q => { const m = q.q.match(/1 cm representa (\d+) km.* a (\d+) cm/); return igualNum(pt(certo(q)), m[1] * m[2]); },
   'prop:3:1': q => { const m = q.q.match(/R\$ (\d+),00 serão divididos .* a (\d+) e (\d+)\./); return igualNum(pt(certo(q)), m[1] * m[2] / (+m[2] + +m[3])); },
   'prop:3:2': q => { const m = q.q.match(/A (\d+) km\/h.* em (\d+) horas\. Se andar a (\d+) km\/h/); return igualNum(pt(certo(q)), m[1] * m[2] / m[3]); },
@@ -998,7 +1000,7 @@ const CONF = {
   'freqbox:3:1': q => { const s = l5Sort(l5Lst(q.q)); return igual(certo(q), String(s[5] - s[1])); },
   'freqbox:3:2': q => { const s = l5Sort(l5Lst(q.q)); return igual(certo(q), l5Num(s[5] + 1.5 * (s[5] - s[1]))); },
   'freqbox:3:3': q => { const M = { 'fica entre Q1 e Q3': 50, 'fica entre o mínimo e Q1': 25, 'fica acima de Q3': 25, 'fica entre Q1 e a mediana': 25, 'fica abaixo da mediana': 50, 'fica entre o mínimo e Q3': 75 }, k = Object.keys(M).find(x => q.q.includes(x)); return igual(certo(q), `${M[k]}%`); },
-  'freqbox:3:4': q => { const f = [...q.q.matchAll(/\((\d+)(?: pessoas)?\)/g)].map(m => +m[1]), n = f.reduce((a, b) => a + b, 0), s = f.reduce((a, x, i) => a + x * (5 + 10 * i), 0); return igualNum(+certo(q).replace(',', '.'), s / n); },
+  'freqbox:3:4': q => { const f = [...q.q.matchAll(/\((\d+)(?: pessoas?)?\)/g)].map(m => +m[1]), n = f.reduce((a, b) => a + b, 0), s = f.reduce((a, x, i) => a + x * (5 + 10 * i), 0); return igualNum(+certo(q).replace(',', '.'), s / n); },
 
   // ---------- Lote 6: sislin ----------
   'sislin:1:1': q => { const m = q.q.match(/x \+ y \+ z = (−?\d+); y \+ z = (−?\d+); z = (−?\d+)\./), S = l6N(m[1]), T = l6N(m[2]), Z = l6N(m[3]); return igual(certo(q), l6Tr([S - T, T - Z, Z])); },
@@ -1163,11 +1165,11 @@ const CONF = {
   'setorcirc:3:4': q => { const m = q.q.match(/mede (\d+) cm\. Em (\d+) minutos/); return l7Pk(q, m[2] / 60 * 2 * m[1]); },
 
   'regra3c:1:1': q => { const m = q.q.match(/(\d+) cadernos iguais custam R\$ (\d+)\. Quanto custam (\d+)/); return igual(certo(q), `R$ ${m[2] / m[1] * m[3]}`); },
-  'regra3c:1:2': q => { const m = q.q.match(/^(\d+) operários terminam .* em (\d+) dias\. Em quantos dias (\d+) operários/); return igual(certo(q), `${m[1] * m[2] / m[3]} dias`); },
+  'regra3c:1:2': q => { const m = q.q.match(/^(\d+) operários terminam .* em (\d+) dias\. Em quantos dias (\d+) operários?/); return igual(certo(q), `${m[1] * m[2] / m[3]} dias`); },
   'regra3c:1:3': q => { const t = { 'a velocidade média e o tempo': 'inversamente proporcionais', 'o número de operários e os dias': 'inversamente proporcionais', 'a quantidade de litros de gasolina': 'diretamente proporcionais', 'o número de pães': 'diretamente proporcionais', 'a idade de uma pessoa': 'não proporcionais', 'o número de torneiras iguais': 'inversamente proporcionais' }; const k = Object.keys(t).find(z => q.q.includes(z)); return igual(certo(q), t[k]); },
   'regra3c:1:4': q => { const m = q.q.match(/percorre (\d+) km em (\d+) horas/); return igual(certo(q), `${m[1] / m[2]} km/h`); },
   'regra3c:2:1': q => { const m = q.q.match(/^(\d+) máquinas iguais, em (\d+) dias, produzem (\d+) peças\. Quantas peças (\d+) dessas máquinas produzem em (\d+) dias/); return igual(certo(q), String(m[3] / (m[1] * m[2]) * m[4] * m[5])); },
-  'regra3c:2:2': q => { const m = q.q.match(/^(\d+) operários, trabalhando (\d+) horas por dia, terminam uma obra em (\d+) dias\. Quantos dias (\d+) operários levam, trabalhando (\d+) horas/); return igual(certo(q), `${m[1] * m[2] * m[3] / (m[4] * m[5])} dias`); },
+  'regra3c:2:2': q => { const m = q.q.match(/^(\d+) operários, trabalhando (\d+) horas por dia, terminam uma obra em (\d+) dias\. Quantos dias (\d+) operários? levam, trabalhando (\d+) horas/); return igual(certo(q), `${m[1] * m[2] * m[3] / (m[4] * m[5])} dias`); },
   'regra3c:2:3': q => { const m = q.q.match(/a (\d+) km\/h faz um trajeto em (\d+) horas.*a (\d+) km\/h/); return igual(certo(q), `${m[1] * m[2] / m[3]} h`); },
   'regra3c:2:4': q => { const m = q.q.match(/^(\d+) pessoas consomem (\d+) litros de água em (\d+) dias\. Quantos litros (\d+) pessoas consomem em (\d+) dias/); return igual(certo(q), `${m[2] / (m[1] * m[3]) * m[4] * m[5]} litros`); },
   'regra3c:3:1': q => { const m = q.q.match(/^(\d+) pedreiros levantam (\d+) m² de muro em (\d+) dias, trabalhando (\d+) horas por dia\. Quantos dias (\d+) pedreiros levam para levantar (\d+) m² trabalhando (\d+) horas/), r = m[2] / (m[1] * m[3] * m[4]); return igual(certo(q), `${m[6] / (r * m[5] * m[7])} dias`); },
@@ -1358,7 +1360,7 @@ const CONF = {
   }
 };
 Object.assign(CONF, {
-  'group:ml-qg-nat-place-value-compose-v1': q => { const m=q.q.match(/com (\d+) milhares, (\d+) centenas, nenhuma dezena e (\d+) unidades/);return igualNum(pt(certo(q)),+m[1]*1000 + +m[2]*100 + +m[3]); },
+  'group:ml-qg-nat-place-value-compose-v1': q => { const m=q.q.match(/com (\d+) milhar(?:es)?, (\d+) centenas?, nenhuma dezena e (\d+) unidades?/);return igualNum(pt(certo(q)),+m[1]*1000 + +m[2]*100 + +m[3]); },
   'group:ml-qg-nat-place-value-decompose-v1': q => { const n=pt(q.q.match(/Decomponha ([\d.]+)/)[1]),parts=certo(q).split(' + ').map(Number);return igualNum(parts.reduce((a,b)=>a+b,0),n); },
   'group:ml-qg-nat-natural-order-line-OBJ-002': q => { const m=q.q.match(/A está em (\d+) e B em (\d+)/),a=+m[1],b=+m[2];return igual(certo(q),`${a} ${a<b?'<':'>'} ${b}`); },
   'group:ml-qg-fraction-order-line-OBJ-005': q => { const m=q.q.match(/A = (\d+)\/(\d+) e B = (\d+)\/(\d+)/),a=+m[1]/+m[2],b=+m[3]/+m[4];return igual(certo(q),`${m[1]}/${m[2]} ${a<b?'<':'>'} ${m[3]}/${m[4]}`); },
@@ -1372,16 +1374,16 @@ Object.assign(CONF, {
   'group:ml-qg-rational-measure-operations-OBJ-060': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
   'group:ml-qg-variable-dependence-OBJ-020': q => { const m=q.q.match(/y = (\d+)x \+ (\d+).*x = (\d+)/),expect=+m[1]*+m[3]+ +m[2];return igualNum(pt(certo(q)),expect); },
   'group:ml-qg-variable-vs-unknown-OBJ-020': q => igual(certo(q),'A variável pode assumir valores diferentes; a incógnita é o valor que satisfaz a equação.'),
-  'group:ml-qg-coordinate-general-area-OBJ-028': q => { const m=q.q.match(/bases paralelas (\d+) e (\d+) unidades e altura (\d+)/);return igualNum(pt(certo(q)),(+m[1]+ +m[2])*+m[3]/2); },
+  'group:ml-qg-coordinate-general-area-OBJ-028': q => { const m=q.q.match(/bases paralelas (\d+) e (\d+) unidades? e altura (\d+)/);return igualNum(pt(certo(q)),(+m[1]+ +m[2])*+m[3]/2); },
   'group:ml-qg-area-formula-derivation-OBJ-057': q => { const m=q.q.match(/base (\d+) e altura (\d+)/);return igualNum(Number(certo(q).match(/= (\d+)\.$/)[1]),+m[1]*+m[2]); },
   'group:ml-qg-map-route-grid-OBJ-034': q => { const m=q.q.match(/parte de \((\d+),(\d+)\), anda (\d+) quadras? para leste e (\d+) para norte/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
-  'group:ml-qg-map-aerial-view-OBJ-034': q => { const m=q.q.match(/escola fica \d+ quadras ao (norte|sul|leste|oeste) da praça/),opp={norte:'sul',sul:'norte',leste:'oeste',oeste:'leste'}[m[1]];return igual(certo(q),opp); },
-  'group:ml-qg-coordinate-displacement-OBJ-035': q => { const m=q.q.match(/P = \((\d+), (\d+)\) se desloca (\d+) unidades.* e (\d+) no sentido positivo de y/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
+  'group:ml-qg-map-aerial-view-OBJ-034': q => { const m=q.q.match(/escola fica \d+ quadras? ao (norte|sul|leste|oeste) da praça/),opp={norte:'sul',sul:'norte',leste:'oeste',oeste:'leste'}[m[1]];return igual(certo(q),opp); },
+  'group:ml-qg-coordinate-displacement-OBJ-035': q => { const m=q.q.match(/P = \((\d+), (\d+)\) se desloca (\d+) unidades?.* e (\d+) no sentido positivo de y/);return igual(certo(q),`(${+m[1]+ +m[3]}, ${+m[2]+ +m[4]})`); },
   'group:ml-qg-polygon-perimeter-coordinate-OBJ-035': q => { const m=q.q.match(/vértices \(0,0\), \((\d+),0\) e \(\d+,(\d+)\).*mede aproximadamente ([\d,]+)/),a=+m[1],h=+m[2],hyp=pt(m[3]);return igualNum(pt(certo(q)),a+h+hyp,0.011); },
   'group:ml-qg-orthographic-projection-OBJ-058': q => { const m=q.q.match(/alturas (\d+), (\d+), (\d+)/);return igual(certo(q),`${m[1]}, ${m[2]}, ${m[3]}`); },
   'group:ml-qg-orthographic-projection-OBJ-064': q => { const m=q.q.match(/alturas (\d+), (\d+), (\d+)/);return igual(certo(q),`${m[1]}, ${m[2]}, ${m[3]}`); },
-  'group:ml-qg-spatial-movement-OBJ-058': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
-  'group:ml-qg-spatial-movement-OBJ-064': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
+  'group:ml-qg-spatial-movement-OBJ-058': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades?.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
+  'group:ml-qg-spatial-movement-OBJ-064': q => { const m=q.q.match(/ponto \((\d+), (\d+), (\d+)\) e se desloca (\d+) unidades?.*?, (\d+) no sentido (positivo|negativo) de y e (\d+) para cima/),dy=(m[6]==='negativo'?-1:1)*+m[5];return igual(certo(q),`(${+m[1]+ +m[4]}, ${+m[2]+dy}, ${+m[3]+ +m[7]})`); },
   'group:ml-qg-rate-process-OBJ-041': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
   'group:ml-qg-rate-process-OBJ-061': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
   'group:ml-qg-index-algebra-model-OBJ-041': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); },
@@ -1436,6 +1438,8 @@ function validarQuestao(q, mod) {
   else if (RE_RUIM.test(q.e)) erros.push(`explicação com valor inválido: "${q.e.slice(0, 40)}"`);
   if (!Array.isArray(q.h) || !q.h.length) erros.push('dicas vazias');
   else if (q.h.some(h => typeof h !== 'string' || !h.trim() || RE_RUIM.test(h))) erros.push('dica vazia ou inválida');
+  // Formatação pt-BR (vírgula decimal, sem ruído de ponto flutuante, concordância com 1): ver ptbr-fmt.js e testes-ptbr.mjs
+  for (const p of PT.auditar(textoTodo(q))) erros.push(`formato pt-BR (${p.tipo}): "${p.trecho}"`);
   if (Array.isArray(q.ms) && Array.isArray(q.o) && q.ms.length !== q.o.length) erros.push(`ms tem ${q.ms.length} itens e o tem ${q.o.length}`);
   if (Array.isArray(q.tg) && Array.isArray(q.o) && q.tg.length !== q.o.length) erros.push(`tg tem ${q.tg.length} itens e o tem ${q.o.length}`);
   // tg e ms: a alternativa certa não tem etiqueta de erro, as erradas têm
