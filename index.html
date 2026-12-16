@@ -374,7 +374,8 @@ body.sk.theme-light .sk-steps i.cur{background:var(--gold)}
 
 /* Celular: lista compacta com anel de progresso + barra inferior */
 @media(max-width:680px){
-  body.sk{padding-bottom:68px}
+  body.sk{padding-bottom:84px}
+  body.sk .info{font-size:.92rem;padding:.45rem .6rem;line-height:1.35}
   body.sk header{padding:.55rem .85rem}
   body.sk .sk-nav{display:none}
   body.sk .cards{grid-template-columns:1fr;gap:.55rem}
@@ -2056,7 +2057,8 @@ SOLID_GENS[1].push(gNome);SOLID_GENS[2].push(gPoli,gPir,gPlan,gCons);SOLID_GENS[
 
 /* ===== TELA INICIAL — renderização por eixo (Fase 1.2) ===== */
 function home(){
-  cur=null;
+  const tinhaModulo=!!cur;cur=null;
+  try{if(tinhaModulo&&location.hash)history.pushState(null,'',location.pathname+location.search)}catch(_){}
   try{if('speechSynthesis' in window)window.speechSynthesis.cancel()}catch(e){}
 
   const ORDEM_EIXOS = ['Números','Álgebra','Geometria','Grandezas e Medidas','Probabilidade e Estatística'];
@@ -2189,7 +2191,8 @@ function home(){
 /* ===== LABORATÓRIO ===== */
 let cv,cx,W,H;
 function abrir(id){GG.ok=false;GG.app=null;a11yUlt='';clearTimeout(a11yTimer);
-  cur=MODS.find(m=>m.id===id);qi=0;V={};cur.ctl.forEach(c=>V[c.k]=c.v);
+  cur=MODS.find(m=>m.id===id);if(!cur)return;
+  try{if(location.hash!=='#'+cur.id)history.pushState(null,'','#'+cur.id)}catch(_){}qi=0;V={};cur.ctl.forEach(c=>V[c.k]=c.v);
   niv=cur.gens?(S.niv[cur.id]||1):1;seqOk=0;seqErr=0;ultG=-1;sessErr={};
   $('main').innerHTML=`<div class="lab">
    <section class="box" aria-label="Simulador"><h2>${cur.ic} Simulador: ${cur.nome}</h2><canvas id="cv" role="img" aria-label="Simulador visual de ${cur.nome}"></canvas><div id="cvLive" class="sr-only" role="status" aria-live="polite"></div>${cur.gg?'<div id="ggb" class="ggbbox" style="position:absolute;visibility:hidden"></div><p id="gg-note" class="gg-note" aria-live="polite"></p>':''}
@@ -2202,7 +2205,7 @@ function abrir(id){GG.ok=false;GG.app=null;a11yUlt='';clearTimeout(a11yTimer);
    </section></div>`;
   cv=$('cv');cx=cv.getContext('2d');ajustar();questao();if(cur.gg)ggIniciar();
 }
-function ajustar(){if(!cv)return;const d=devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=(cur&&cur.alt)||260;cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);desenhar()}
+function ajustar(){if(!cv)return;const d=devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=Math.min((cur&&cur.alt)||260,innerWidth<=680?212:260);cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);desenhar()}
 addEventListener('resize',ajustar);
 function mexer(){cur.ctl.forEach(c=>V[c.k]=+$('r_'+c.k).value);desenhar()}
 function cores(){const g=getComputedStyle(document.body),f=n=>g.getPropertyValue(n).trim();
@@ -11131,7 +11134,7 @@ const IND_GENS_FULL={1:[...IND_GENS[1]],2:[...IND_GENS[2]],3:[...IND_GENS[3]]};
 MODS.push({id:'indices',ano:10,ic:'📊',nome:'Taxas e índices: modelagem',sub:'Investigar denominadores, taxas e índices compostos',eixo:'Números e Estatística',bncc:['EM13MAT104'],prereq:['grandezas','matfin'],proximo:['estatdisp'],objetivos:['Investigar como taxas e índices são calculados','Representar índices por expressões algébricas e interpretar resultados'],tempo:'2 aulas',
  ctl:[{k:'modo',l:'Modelo (0 índice composto · 1 taxa)',min:0,max:1,v:0},{k:'a',l:'Indicador A (0 a 100)',min:0,max:100,v:70},{k:'b',l:'Indicador B (0 a 100)',min:0,max:100,v:80},{k:'w',l:'Peso de A (%)',min:0,max:100,v:40},{k:'parte',l:'Parte observada',min:0,max:1000,v:180},{k:'total',l:'Total de referência',min:1,max:1000,v:300}],
  fix(v){v.modo=Math.max(0,Math.min(1,Math.round(v.modo)||0));for(const k of ['a','b','w'])v[k]=Math.max(0,Math.min(100,Math.round(Number(v[k])||0)));v.total=Math.max(1,Math.min(1000,Math.round(Number(v.total)||1)));v.parte=Math.max(0,Math.min(v.total,Math.round(Number(v.parte)||0)))} ,
- info(v){if(v.modo===1){const p=v.parte/v.total*100;return `Taxa = ${v.parte} ÷ ${v.total} × 100 = ${String(Math.round(p*100)/100).replace('.',',')}% · denominador: ${v.total}`}const w=v.w/100,z=(w*v.a+(1-w)*v.b);return `I = ${String(w).replace('.',',')}A + ${String(1-w).replace('.',',')}B = ${String(Math.round(z*10)/10).replace('.',',')} · peso de B: ${100-v.w}%`},
+ info(v){if(v.modo===1){const p=v.parte/v.total*100;return `Taxa = ${v.parte} ÷ ${v.total} × 100 = ${String(Math.round(p*100)/100).replace('.',',')}% · denominador: ${v.total}`}const w=v.w/100,z=(w*v.a+(1-w)*v.b),f=x=>String(Math.round(x*100)/100).replace('.',',');return `I = ${f(w)}A + ${f(1-w)}B = ${String(Math.round(z*10)/10).replace('.',',')} · peso de B: ${100-v.w}%`},
  desc(v){return v.modo===1?`Modelo de taxa percentual: ${PT.q(v.parte,'unidade')} observadas em um total de referência de ${v.total}.`:`Índice composto com A = ${v.a}, B = ${v.b}, peso de A igual a ${v.w}% e peso de B igual a ${100-v.w}%.`},
  draw(c,v,W,H,k){const x=34,base=H-42,w=W-68;c.strokeStyle=k.m;c.lineWidth=1;c.beginPath();c.moveTo(x,base);c.lineTo(x+w,base);c.stroke();const bar=(label,val,col,xx,max=100)=>{const h=(base-48)*val/max;c.fillStyle=col;c.fillRect(xx,base-h,Math.min(62,w*.2),h);c.fillStyle=k.t;c.font='bold 12px sans-serif';c.textAlign='center';c.fillText(label,xx+28,base+18);c.fillText(String(val),xx+28,base-h-6)};if(v.modo===1){const rate=v.parte/v.total*100;bar('parte',v.parte,k.c1,x+w*.2,v.total);bar('total',v.total,k.a,x+w*.58,v.total);c.fillStyle=k.t;c.font='bold 14px sans-serif';c.textAlign='center';c.fillText(`${String(Math.round(rate*100)/100).replace('.',',')}%`,W/2,24)}else{bar('A',v.a,k.c1,x+w*.18);bar('B',v.b,k.a,x+w*.52);c.fillStyle=k.t;c.font='11px sans-serif';c.textAlign='center';c.fillText(`Peso de A: ${v.w}% · índice ponderado`,W/2,18)}c.textAlign='left'},rod:8,gens:IND_GENS_FULL});
 window.__meta.indices={eixo:'Números e Estatística',bncc:['EM13MAT104'],prereq:['grandezas','matfin'],proximo:['estatdisp'],objetivos:['Investigar taxas e índices socioeconômicos e científicos','Modelar índices ponderados e interpretar resultados'],tempo:'2 aulas'};
@@ -12864,6 +12867,7 @@ function aplicar(modo){
 /* ----- Abertura (uma vez por sessão, nunca dentro de iframe, nunca bloqueia) ----- */
 function abertura(){
   if(emFrame||!skinAtiva())return;
+  try{const h=String(location.hash||'').replace(/^#\/?(modulo=)?/,'');if(/^[a-z0-9_]{1,40}$/.test(h)&&MODS.some(m=>m.id===h))return}catch(_){}
   try{if(sessionStorage.getItem('skSplash'))return;sessionStorage.setItem('skSplash','1')}catch(_){}
   const reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const s=document.createElement('div');s.id='skSplash';s.setAttribute('role','dialog');s.setAttribute('aria-label','Abertura do MathLab');
@@ -12918,7 +12922,7 @@ if(!cur)home();
 function idDoLink(){const h=String(location.hash||'').replace(/^#\/?(modulo=)?/,'');return /^[a-z0-9_]{1,40}$/.test(h)&&MODS.some(m=>m.id===h)?h:''}
 const dl=idDoLink();
 if(dl){try{abrir(dl)}catch(e){console.warn('link direto',e)}}else abertura();
-addEventListener('hashchange',()=>{const i=idDoLink();if(i&&(!cur||cur.id!==i)){try{abrir(i)}catch(e){}}});
+addEventListener('hashchange',()=>{const i=idDoLink();if(i&&(!cur||cur.id!==i)){try{abrir(i)}catch(e){}}else if(!i&&cur){try{home()}catch(e){}}});
 window.__skin={aplicar,abrirAda};
 }catch(e){console.warn('Skin v2 desativada por erro:',e);try{document.body.classList.remove('sk')}catch(_){}}
 })();
