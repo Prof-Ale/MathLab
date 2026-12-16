@@ -329,7 +329,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada (6º→7º)",
+      "observacaoDecisao": "EF06MA16 (plano cartesiano, 6º ano) é base e EF07MA20 (simetria no plano, 7º ano) é o foco do módulo no 7º ano; vínculo em dois anos declarado como progressão, sem mover o módulo."
     },
     {
       "id": "poligonos",
@@ -427,7 +429,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "foco do 7º ano + aprofundamento declarado (8º ano)",
+      "observacaoDecisao": "EF07MA30 sustenta o volume de blocos retangulares no 7º ano; EF08MA20 (relação litro/dm³, 8º ano) entra como aprofundamento declarado, sem mover o módulo."
     },
     {
       "id": "area",
@@ -439,7 +443,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada (7º→8º)",
+      "observacaoDecisao": "EF07MA31 (dedução de áreas, 7º ano) é base e EF08MA19 (áreas por expressões de cálculo, 8º ano) é o foco do módulo; progressão declarada, sem mover o módulo."
     },
     {
       "id": "contagem",
@@ -474,7 +480,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada (8º→9º)",
+      "observacaoDecisao": "EF08MA04 sustenta porcentagem no 8º ano; EF09MA05 (percentuais sucessivos e educação financeira, 9º ano) entra como progressão declarada, sem mover o módulo."
     },
     {
       "id": "prob",
@@ -498,7 +506,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada (7º→8º)",
+      "observacaoDecisao": "EF07MA34 (frequência de ocorrências, 7º ano) é base e EF08MA22 (experimentos aleatórios, 8º ano) é o foco do módulo; progressão declarada, sem mover o módulo."
     },
     {
       "id": "notaveis",
@@ -561,7 +571,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "vínculo do 9º ano; recorrência no Guia em outra etapa",
+      "observacaoDecisao": "EF09MA09 é habilidade do 9º ano, ano do módulo; a divergência apontada no cruzamento é a recorrência do código em objetivo do Guia de outra etapa, não divergência do vínculo. Módulo mantido no 9º ano."
     },
     {
       "id": "func",
@@ -585,7 +597,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada (8º→9º)",
+      "observacaoDecisao": "EF08MA24 (histograma, 8º ano) é base e EF09MA21/EF09MA22 (gráficos na mídia e escolha do tipo de gráfico, 9º ano) são o foco do módulo; progressão declarada, sem mover o módulo."
     },
     {
       "id": "mapas",
@@ -758,7 +772,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "recomposição declarada (origem no Ensino Fundamental)",
+      "observacaoDecisao": "EF09MA03 é habilidade do 9º ano do Ensino Fundamental; no Ensino Médio não há habilidade própria para radicais e expoentes racionais. Vínculo declarado como recomposição de origem EF, sem inventar código EM."
     },
     {
       "id": "indices",
@@ -792,7 +808,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "recomposição declarada (origem no Ensino Fundamental)",
+      "observacaoDecisao": "EF09MA09 é habilidade do 9º ano do Ensino Fundamental; no Ensino Médio o conteúdo é retomado como base para modelagem algébrica. Vínculo declarado como recomposição de origem EF, sem inventar código EM."
     },
     {
       "id": "financ",
@@ -926,7 +944,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "aprofundamento declarado; vínculo fraco, sem habilidade própria",
+      "observacaoDecisao": "Binômio de Newton e triângulo de Pascal não têm habilidade própria na BNCC; EM13MAT310 (contagem) é vínculo fraco/indireto e não deve ser lido como cobertura direta. Módulo mantido como aprofundamento, fora do Guia priorizado."
     },
     {
       "id": "ciclotrig",
@@ -968,7 +988,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "vínculo parcial declarado (origem no Ensino Fundamental)",
+      "observacaoDecisao": "EF09MA16 cobre ponto médio e distância entre pontos (9º ano do EF); o restante da geometria analítica não tem código próprio na BNCC do EM. Vínculo parcial declarado, sem inventar código EM."
     },
     {
       "id": "leistrig",
@@ -1046,7 +1068,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "vínculo parcial/indireto declarado",
+      "observacaoDecisao": "EM13MAT306 e EM13MAT308 relacionam-se indiretamente a radianos e relações fundamentais; não há habilidade própria nomeando o conteúdo. Vínculo parcial declarado, fora do Guia priorizado."
     },
     {
       "id": "regra3c",
@@ -1058,7 +1082,9 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "progressão declarada entre etapas (EF→EM)",
+      "observacaoDecisao": "EF09MA08 (proporcionalidade, 9º ano do EF) é base e EM13MAT314 sustenta o uso no Ensino Médio; progressão entre etapas declarada, sem mover o módulo."
     },
     {
       "id": "setorcirc",
