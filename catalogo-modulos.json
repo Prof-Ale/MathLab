@@ -1,0 +1,1115 @@
+{
+  "schema": "mathlab.catalogo-modulos/1",
+  "versao": "2026-12-16",
+  "modulos": [
+    {
+      "id": "adsub",
+      "ano": 6,
+      "nome": "Adição e subtração",
+      "bncc": [
+        "EF06MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "dec",
+      "ano": 6,
+      "nome": "Decimais e porcentagem",
+      "bncc": [
+        "EF06MA08",
+        "EF06MA13"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "estim",
+      "ano": 6,
+      "nome": "Estimativas e arredondamento",
+      "bncc": [
+        "EF06MA12"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "expr",
+      "ano": 6,
+      "nome": "Expressões numéricas",
+      "bncc": [
+        "EF06MA03",
+        "EF06MA14"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "fra",
+      "ano": 6,
+      "nome": "Frações",
+      "bncc": [
+        "EF06MA07",
+        "EF06MA09",
+        "EF06MA10"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "lergraf",
+      "ano": 6,
+      "nome": "Ler tabelas e gráficos",
+      "bncc": [
+        "EF06MA31",
+        "EF06MA32"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "med",
+      "ano": 6,
+      "nome": "Medidas",
+      "bncc": [
+        "EF06MA24"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "muldiv",
+      "ano": 6,
+      "nome": "Multiplicação e divisão",
+      "bncc": [
+        "EF06MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "mmc",
+      "ano": 6,
+      "nome": "Múltiplos, divisores, MMC e MDC",
+      "bncc": [
+        "EF06MA05",
+        "EF06MA06",
+        "EF07MA01"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "base 6º ano + aprofundamento 7º ano",
+      "posicaoSalaProfAle": "começa no 6º ano; aprofundamento no 7º ano",
+      "observacaoDecisao": "Confirmar base do 6º ano (EF06MA05/EF06MA06) e acrescentar EF07MA01 como aprofundamento formal no 7º ano. Realidade de sala: MMC e MDC começam no 6º ano e podem aprofundar no 7º. Módulo mantido no 6º, sem mover link."
+    },
+    {
+      "id": "nat",
+      "ano": 6,
+      "nome": "Números naturais e sistema posicional",
+      "bncc": [
+        "EF06MA01",
+        "EF06MA02"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "primos",
+      "ano": 6,
+      "nome": "Primos e divisibilidade",
+      "bncc": [
+        "EF06MA05"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "quad",
+      "ano": 6,
+      "nome": "Quadriláteros e congruência",
+      "bncc": [
+        "EF06MA18",
+        "EF06MA20"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "retas",
+      "ano": 6,
+      "nome": "Reta numérica: naturais, frações e decimais",
+      "bncc": [
+        "EF06MA01"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "solidos",
+      "ano": 6,
+      "nome": "Sólidos geométricos",
+      "bncc": [
+        "EF06MA17"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "tabdiv",
+      "ano": 6,
+      "nome": "Tabuada de divisão",
+      "bncc": [
+        "EF06MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "tabmul",
+      "ano": 6,
+      "nome": "Tabuada de multiplicação",
+      "bncc": [
+        "EF06MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "ang",
+      "ano": 7,
+      "nome": "Ângulos",
+      "bncc": [
+        "EF06MA25",
+        "EF06MA27"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "recomposição declarada",
+      "posicaoSalaProfAle": "7º ano",
+      "observacaoDecisao": "Manter módulo no 7º ano, sem mover link. Realidade de sala do Prof. Alê: ângulos ensinados no 7º ano. Códigos EF06MA25/EF06MA27 são do 6º ano: vínculo confirmado como recomposição declarada no 7º."
+    },
+    {
+      "id": "angpol",
+      "ano": 7,
+      "nome": "Ângulos de triângulos e quadriláteros",
+      "bncc": [
+        "EF07MA27"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "balanca",
+      "ano": 7,
+      "nome": "Balança de equações",
+      "bncc": [
+        "EF07MA18"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "angx",
+      "ano": 7,
+      "nome": "Descubra o x nos ângulos",
+      "bncc": [
+        "EF07MA18",
+        "EF07MA23"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "eq",
+      "ano": 7,
+      "nome": "Equação do 1º grau",
+      "bncc": [
+        "EF07MA18"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "equiv",
+      "ano": 7,
+      "nome": "Expressões equivalentes",
+      "bncc": [
+        "EF07MA16"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "alg",
+      "ano": 7,
+      "nome": "Linguagem algébrica",
+      "bncc": [
+        "EF07MA13",
+        "EF07MA15"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "racmul",
+      "ano": 7,
+      "nome": "Multiplicar e dividir racionais",
+      "bncc": [
+        "EF07MA11",
+        "EF07MA12"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "int",
+      "ano": 7,
+      "nome": "Números inteiros",
+      "bncc": [
+        "EF07MA03",
+        "EF07MA04"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "pi",
+      "ano": 7,
+      "nome": "O número π",
+      "bncc": [
+        "EF07MA33"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "paralelas",
+      "ano": 7,
+      "nome": "Paralelas e transversal",
+      "bncc": [
+        "EF07MA23"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "cart",
+      "ano": 7,
+      "nome": "Plano cartesiano",
+      "bncc": [
+        "EF06MA16",
+        "EF07MA20"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "poligonos",
+      "ano": 7,
+      "nome": "Polígonos regulares e mosaicos",
+      "bncc": [
+        "EF07MA27",
+        "EF07MA28",
+        "EF07MA21"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "pot",
+      "ano": 7,
+      "nome": "Potenciação e raiz quadrada",
+      "bncc": [
+        "EF08MA01",
+        "EF08MA02"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "antecipação declarada; aprofundamento/reforço no uso em sala",
+      "posicaoSalaProfAle": "9º ano",
+      "observacaoDecisao": "Manter módulo no 7º ano, sem mover link. Realidade de sala: potenciação ensinada no 9º ano. Códigos EF08MA01/EF08MA02 confirmados; posição do módulo é antecipação declarada em relação ao Guia (8º) e o uso em sala no 9º é aprofundamento/reforço."
+    },
+    {
+      "id": "prop",
+      "ano": 7,
+      "nome": "Razão, proporção e grandezas",
+      "bncc": [
+        "EF07MA17",
+        "EF07MA09"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "sinais",
+      "ano": 7,
+      "nome": "Regras de sinais",
+      "bncc": [
+        "EF07MA04"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "rigidez",
+      "ano": 7,
+      "nome": "Rigidez dos triângulos",
+      "bncc": [
+        "EF07MA25"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "sequencias",
+      "ano": 7,
+      "nome": "Sequências e padrões",
+      "bncc": [
+        "EF07MA14",
+        "EF07MA15"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "simetria",
+      "ano": 7,
+      "nome": "Simetrias: reflexão, rotação e translação",
+      "bncc": [
+        "EF07MA21",
+        "EF07MA20"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "volume",
+      "ano": 7,
+      "nome": "Volume, capacidade e litro",
+      "bncc": [
+        "EF07MA30",
+        "EF08MA20"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "area",
+      "ano": 8,
+      "nome": "Áreas e perímetros",
+      "bncc": [
+        "EF08MA19",
+        "EF07MA31"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "contagem",
+      "ano": 8,
+      "nome": "Contagem e possibilidades",
+      "bncc": [
+        "EF08MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "dizimas",
+      "ano": 8,
+      "nome": "Dízimas, fração geratriz e notação científica",
+      "bncc": [
+        "EF08MA05",
+        "EF08MA01"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "juros",
+      "ano": 8,
+      "nome": "Porcentagem, juros e dinheiro",
+      "bncc": [
+        "EF08MA04",
+        "EF09MA05"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "prob",
+      "ano": 8,
+      "nome": "Probabilidade e estatística",
+      "bncc": [
+        "EF08MA22",
+        "EF08MA25"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "probexp",
+      "ano": 8,
+      "nome": "Probabilidade experimental",
+      "bncc": [
+        "EF08MA22",
+        "EF07MA34"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "notaveis",
+      "ano": 8,
+      "nome": "Produtos notáveis",
+      "bncc": [
+        "EF09MA09"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "antecipação declarada; aprofundamento/reforço no uso em sala",
+      "posicaoSalaProfAle": "9º ano",
+      "observacaoDecisao": "Manter módulo no 8º ano, sem mover link. Realidade de sala: produtos notáveis ensinados no 9º ano. Código EF09MA09 confirmado; posição do módulo é antecipação declarada e o uso em sala no 9º é aprofundamento/reforço."
+    },
+    {
+      "id": "sist",
+      "ano": 8,
+      "nome": "Sistemas de equações",
+      "bncc": [
+        "EF08MA08",
+        "EF08MA07"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "tri",
+      "ano": 8,
+      "nome": "Triângulos",
+      "bncc": [
+        "EF07MA24",
+        "EF06MA19"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "recomposição/reforço",
+      "posicaoSalaProfAle": "7º ano",
+      "observacaoDecisao": "Manter módulo no 8º ano, sem mover link. Realidade de sala: triângulos ensinados no 7º ano. Códigos EF06MA19/EF07MA24 confirmados; no catálogo, módulo no 8º funciona como recomposição/reforço do conteúdo trabalhado no 7º."
+    },
+    {
+      "id": "circ",
+      "ano": 9,
+      "nome": "Ângulos na circunferência",
+      "bncc": [
+        "EF09MA11"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "eq2",
+      "ano": 9,
+      "nome": "Equação do 2º grau",
+      "bncc": [
+        "EF09MA09"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "func",
+      "ano": 9,
+      "nome": "Funções",
+      "bncc": [
+        "EF09MA06"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "graficos",
+      "ano": 9,
+      "nome": "Gráficos e histograma",
+      "bncc": [
+        "EF09MA21",
+        "EF09MA22",
+        "EF08MA24"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "mapas",
+      "ano": 9,
+      "nome": "Mapas, trajetos e projeções",
+      "bncc": [
+        "EF06MA28",
+        "EF09MA17"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "OE/recomposição + foco do 9º ano (dois focos)",
+      "posicaoSalaProfAle": "OE de Matemática nos 6ºs e 7ºs anos",
+      "observacaoDecisao": "Manter módulo no 9º ano, sem mover link, com dois focos declarados: EF06MA28 (malhas, mapas, croquis e vistas aéreas; Guia OBJ-034 no 9º) e EF09MA17 (vistas ortogonais). Realidade de sala: mapas ensinados em OE de Matemática nos 6ºs e 7ºs anos; natureza OE/recomposição para o primeiro foco e foco do 9º para o segundo."
+    },
+    {
+      "id": "irracionais",
+      "ano": 9,
+      "nome": "Números irracionais e espiral de Teodoro",
+      "bncc": [
+        "EF09MA01",
+        "EF09MA02"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "grandezas",
+      "ano": 9,
+      "nome": "Razões entre grandezas diferentes",
+      "bncc": [
+        "EF09MA07"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "semelhanca",
+      "ano": 9,
+      "nome": "Semelhança, ampliação e redução",
+      "bncc": [
+        "EF09MA12"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "pit",
+      "ano": 9,
+      "nome": "Teorema de Pitágoras",
+      "bncc": [
+        "EF09MA13",
+        "EF09MA14"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "tales",
+      "ano": 9,
+      "nome": "Teorema de Tales",
+      "bncc": [
+        "EF09MA14"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "vistas",
+      "ano": 9,
+      "nome": "Vistas ortogonais e cilindro",
+      "bncc": [
+        "EF09MA17",
+        "EF09MA19"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funcconc",
+      "ano": 10,
+      "nome": "Conceito de função: domínio e imagem",
+      "bncc": [
+        "EM13MAT101"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "conj",
+      "ano": 10,
+      "nome": "Conjuntos e intervalos",
+      "bncc": [],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funcafim",
+      "ano": 10,
+      "nome": "Função afim",
+      "bncc": [
+        "EM13MAT401",
+        "EM13MAT101"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funccomp",
+      "ano": 10,
+      "nome": "Função composta e inversa",
+      "bncc": [
+        "EM13MAT101"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funcmod",
+      "ano": 10,
+      "nome": "Função modular",
+      "bncc": [
+        "EM13MAT404"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funcquad",
+      "ano": 10,
+      "nome": "Função quadrática",
+      "bncc": [
+        "EM13MAT402",
+        "EM13MAT503"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "inequacao",
+      "ano": 10,
+      "nome": "Inequações e sinal da função",
+      "bncc": [
+        "EM13MAT401",
+        "EM13MAT402"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "radicais",
+      "ano": 10,
+      "nome": "Radicais e expoentes racionais",
+      "bncc": [
+        "EF09MA03"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "indices",
+      "ano": 10,
+      "nome": "Taxas e índices: modelagem",
+      "bncc": [
+        "EM13MAT104"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "eqexplog",
+      "ano": 11,
+      "nome": "Equações exponenciais e logarítmicas",
+      "bncc": [
+        "EM13MAT304",
+        "EM13MAT305"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "fatoracao",
+      "ano": 11,
+      "nome": "Fatoração e produtos notáveis",
+      "bncc": [
+        "EF09MA09"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "financ",
+      "ano": 11,
+      "nome": "Financiamento: SAC e Tabela Price",
+      "bncc": [
+        "EM13MAT303",
+        "EM13MAT203"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funcexp",
+      "ano": 11,
+      "nome": "Função exponencial",
+      "bncc": [
+        "EM13MAT304"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "funclog",
+      "ano": 11,
+      "nome": "Função logarítmica",
+      "bncc": [
+        "EM13MAT305"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "matfin",
+      "ano": 11,
+      "nome": "Juros compostos e inflação",
+      "bncc": [
+        "EM13MAT303",
+        "EM13MAT304"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "log",
+      "ano": 11,
+      "nome": "Logaritmos",
+      "bncc": [
+        "EM13MAT305"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "notcient",
+      "ano": 11,
+      "nome": "Notação científica",
+      "bncc": [
+        "EM13MAT313"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "pa",
+      "ano": 11,
+      "nome": "Progressão aritmética (PA)",
+      "bncc": [
+        "EM13MAT507"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "pg",
+      "ano": 11,
+      "nome": "Progressão geométrica (PG)",
+      "bncc": [
+        "EM13MAT508"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "geoesp",
+      "ano": 11,
+      "nome": "Sólidos: área e volume",
+      "bncc": [
+        "EM13MAT309"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "troncos",
+      "ano": 11,
+      "nome": "Tronco de pirâmide e de cone",
+      "bncc": [
+        "EM13MAT309"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "combinatoria",
+      "ano": 12,
+      "nome": "Análise combinatória",
+      "bncc": [
+        "EM13MAT310"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "binomio",
+      "ano": 12,
+      "nome": "Binômio de Newton e triângulo de Pascal",
+      "bncc": [
+        "EM13MAT310"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "ciclotrig",
+      "ano": 12,
+      "nome": "Ciclo trigonométrico",
+      "bncc": [
+        "EM13MAT306"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "functrig",
+      "ano": 12,
+      "nome": "Funções seno e cosseno",
+      "bncc": [
+        "EM13MAT306"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "ga_circ",
+      "ano": 12,
+      "nome": "Geometria analítica: circunferência",
+      "bncc": [],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "ga_reta",
+      "ano": 12,
+      "nome": "Geometria analítica: ponto e reta",
+      "bncc": [
+        "EF09MA16"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "leistrig",
+      "ano": 12,
+      "nome": "Lei dos senos e dos cossenos",
+      "bncc": [
+        "EM13MAT308"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "reforço declarado",
+      "posicaoSalaProfAle": "2ª série (razões trigonométricas)",
+      "observacaoDecisao": "Manter módulo na 3ª série, sem mover link. Realidade de sala: razões trigonométricas ensinadas na 2ª série. Código EM13MAT308 confirmado; módulo na 3ª série é reforço declarado (ENEM/vestibular), com Guia OBJ-048 (1ª) e OBJ-056 (2ª)."
+    },
+    {
+      "id": "matriz",
+      "ano": 12,
+      "nome": "Matrizes e determinantes",
+      "bncc": [],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "estatdisp",
+      "ano": 12,
+      "nome": "Média, mediana e desvio padrão",
+      "bncc": [
+        "EM13MAT316"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "polinomios",
+      "ano": 12,
+      "nome": "Polinômios e equações polinomiais",
+      "bncc": [],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "probcond",
+      "ano": 12,
+      "nome": "Probabilidade condicional",
+      "bncc": [
+        "EM13MAT311",
+        "EM13MAT312"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "probuniao",
+      "ano": 12,
+      "nome": "Probabilidade da união de eventos",
+      "bncc": [
+        "EM13MAT311"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "trigrel",
+      "ano": 12,
+      "nome": "Radianos e relações fundamentais",
+      "bncc": [
+        "EM13MAT306",
+        "EM13MAT308"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "regra3c",
+      "ano": 12,
+      "nome": "Regra de três simples e composta",
+      "bncc": [
+        "EF09MA08",
+        "EM13MAT314"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "setorcirc",
+      "ano": 12,
+      "nome": "Setor circular: arco e área",
+      "bncc": [
+        "EM13MAT307"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "reforço/aprofundamento declarado",
+      "posicaoSalaProfAle": "9º ano",
+      "observacaoDecisao": "Manter módulo na 3ª série, sem mover link. Realidade de sala: setor circular ensinado no 9º ano. Código EM13MAT307 confirmado como vínculo de área de superfície; Guia OBJ-057 na 2ª série e módulo na 3ª são reforço/aprofundamento declarado."
+    },
+    {
+      "id": "sislin",
+      "ano": 12,
+      "nome": "Sistemas lineares e escalonamento",
+      "bncc": [
+        "EM13MAT301"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "freqbox",
+      "ano": 12,
+      "nome": "Tabela de frequência e box plot",
+      "bncc": [
+        "EM13MAT316",
+        "EM13MAT407"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16"
+    },
+    {
+      "id": "trigret",
+      "ano": 12,
+      "nome": "Trigonometria no triângulo retângulo",
+      "bncc": [
+        "EM13MAT308"
+      ],
+      "status": "confirmado",
+      "revisadoPor": "Prof. Alê",
+      "revisadoEm": "2026-12-16",
+      "naturezaVinculo": "reforço declarado",
+      "posicaoSalaProfAle": "2ª série",
+      "observacaoDecisao": "Manter módulo na 3ª série, sem mover link. Realidade de sala: trigonometria no triângulo retângulo ensinada na 2ª série. Código EM13MAT308 confirmado; módulo na 3ª série é reforço declarado, com Guia OBJ-048 (1ª) e OBJ-056 (2ª)."
+    }
+  ]
+}
