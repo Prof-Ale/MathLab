@@ -1,0 +1,15 @@
+name: Validar catálogo de módulos
+on:
+  push:
+    paths: ['catalogo-modulos.json', 'tools/**', '.github/workflows/validar-catalogo.yml']
+  pull_request:
+    paths: ['catalogo-modulos.json', 'tools/**', '.github/workflows/validar-catalogo.yml']
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: node tools/validar-catalogo-modulos.mjs catalogo-modulos.json --app-ids tools/catalogo-app-ids.json
+      - run: node tools/testar-validador.mjs
