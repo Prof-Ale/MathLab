@@ -1369,9 +1369,9 @@ Object.assign(CONF, {
   'group:ml-qg-poligonos-attributes-OBJ-012': q => { const n=+q.q.match(/tem (\d+) lados/)[1];return new RegExp(`polígono de ${n} lados`).test(certo(q))?null:`classificação não corresponde a ${n} lados`; },
   'group:ml-qg-poligonos-regularity-OBJ-012': q => { const regular=/todos os lados e todos os ângulos congruentes/.test(q.q);return igual(certo(q),regular?'sim, é regular':'não, é irregular'); },
   'group:ml-qg-solidos-net-association-OBJ-013': q => { const type=q.q.match(/formar um (.+)\?/)[1],answer=certo(q),ok=type==='cubo'?/seis quadrados congruentes/.test(answer):type==='prisma triangular'?/três retângulos e dois triângulos congruentes/.test(answer):/um quadrado e quatro triângulos/.test(answer);return ok?null:`planificação incompatível com ${type}`; },
-  'group:ml-qg-decimal-measure-division-OBJ-010': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
-  'group:ml-qg-rational-measure-operations-OBJ-040': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
-  'group:ml-qg-rational-measure-operations-OBJ-060': q => { const m=q.q.match(/fita de ([\d,]+) (?:L|kg|m) será dividida igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-decimal-measure-division-OBJ-010': q => { const m=q.q.match(/(?:fita de|recipiente com|pacote de) ([\d,]+) (?:L|kg|m) será dividid[ao] igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-rational-measure-operations-OBJ-040': q => { const m=q.q.match(/(?:fita de|recipiente com|pacote de) ([\d,]+) (?:L|kg|m) será dividid[ao] igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
+  'group:ml-qg-rational-measure-operations-OBJ-060': q => { const m=q.q.match(/(?:fita de|recipiente com|pacote de) ([\d,]+) (?:L|kg|m) será dividid[ao] igualmente em (\d+) partes/);return igualNum(pt(certo(q)),pt(m[1]) / +m[2],1e-9); },
   'group:ml-qg-variable-dependence-OBJ-020': q => { const m=q.q.match(/y = (\d+)x \+ (\d+).*x = (\d+)/),expect=+m[1]*+m[3]+ +m[2];return igualNum(pt(certo(q)),expect); },
   'group:ml-qg-variable-vs-unknown-OBJ-020': q => igual(certo(q),'A variável pode assumir valores diferentes; a incógnita é o valor que satisfaz a equação.'),
   'group:ml-qg-coordinate-general-area-OBJ-028': q => { const m=q.q.match(/bases paralelas (\d+) e (\d+) unidades? e altura (\d+)/);return igualNum(pt(certo(q)),(+m[1]+ +m[2])*+m[3]/2); },
@@ -1387,7 +1387,15 @@ Object.assign(CONF, {
   'group:ml-qg-rate-process-OBJ-041': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
   'group:ml-qg-rate-process-OBJ-061': q => { const m=q.q.match(/foram registrados (\d+) .* entre (\d+) /),expect=+m[1]/+m[2]*100,got=pt(certo(q).match(/= ([\d,]+)%/)[1]);return igualNum(got,expect,1e-9); },
   'group:ml-qg-index-algebra-model-OBJ-041': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); },
-  'group:ml-qg-index-algebra-model-OBJ-061': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); }
+  'group:ml-qg-index-algebra-model-OBJ-061': q => { const m=q.q.match(/peso (\d+)%.*A = (\d+) e B = (\d+)/),expected=+m[1]/100*+m[2]+(100-+m[1])/100*+m[3],got=pt(certo(q).split('=')[1]);return igualNum(got,expected,1e-9); },
+  'group:ml-qg-rational-order-three-OBJ-017': q => { const parse=t=>t.includes('/')?+t.split('/')[0]/+t.split('/')[1]:pt(t); const vals=q.q.match(/ordene do menor para o maior: (.+)\./)[1].split(/, (?=\d)/).map(parse); const esp=[...vals].sort((a,b)=>a-b); const got=certo(q).split(' < ').map(parse); return got.length===3&&got.every((v,i)=>Math.abs(v-esp[i])<0.006)?null:`ordem ${certo(q)} não é crescente para ${vals}`; },
+  'group:ml-qg-decimal-zoom-integers-OBJ-009': q => { const x=pt(q.q.match(/ponto ([\d,]+)/)[1]); return igual(certo(q),`Entre ${Math.floor(x)} e ${Math.floor(x)+1}`); },
+  'group:ml-qg-decimal-unit-price-OBJ-010': q => { const m=q.q.match(/(\d+) .* custam R\$ ([\d,]+)/); return igualNum(pt(certo(q).replace('R$ ','')),pt(m[2]) / +m[1],1e-9); },
+  'group:ml-qg-decimal-change-OBJ-010': q => { const m=q.q.match(/custou R\$ ([\d,]+) e foi paga com R\$ ([\d,]+)/); return igualNum(pt(certo(q).replace('R$ ','')),pt(m[2])-pt(m[1]),1e-9); },
+  'group:ml-qg-decimal-estimate-OBJ-010': q => { const m=q.q.match(/estime ([\d,]+) \+ ([\d,]+)/); return igualNum(pt(certo(q)),Math.round(pt(m[1]))+Math.round(pt(m[2]))); },
+  'group:ml-qg-map-scale-OBJ-034': q => { const m=q.q.match(/1 cm corresponde a (\d+) km.*distam (\d+) cm/); return igual(certo(q),`${+m[1]*+m[2]} km`); },
+  'group:ml-qg-rate-density-speed-OBJ-041': q => { const m=q.q.match(/(\d+) (?:habitantes|km) em (\d+)|percorre (\d+) km com (\d+)/); const total=+(m[1]||m[3]),den=+(m[2]||m[4]); return igualNum(pt(certo(q).split(' ')[0]),total/den,1e-9); },
+  'group:ml-qg-coordinate-lshape-area-OBJ-028': q => { const m=q.q.match(/retângulo de (\d+) por (\d+).*falta um retângulo de (\d+) por (\d+)/); return igualNum(pt(certo(q)),+m[1]*+m[2]-+m[3]*+m[4]); }
 });
 // Avalia o lado direito de uma função escrita como no app: "3x − 5", "−x² + 4x", "t" também vale como variável.
 const fnAval = (rhs, x) => Function('x', 'return ' + rhs.replace(/−/g, '-').replace(/[xt]²/g, '(x*x)').replace(/t/g, 'x').replace(/(\d)(?=[x(])/g, '$1*'))(x);
