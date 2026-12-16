@@ -1,6 +1,6 @@
 {
   "schema": "mathlab.catalogo-modulos/1",
-  "versao": "2026-12-16",
+  "versao": "2026-12-16-vinculos-sugeridos",
   "modulos": [
     {
       "id": "adsub",
@@ -23,7 +23,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-033",
+          "ano": 9,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA12"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "racmul declara EF07MA12; retomada no 9º sem mover módulos.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "estim",
@@ -59,7 +73,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-016",
+          "ano": 7,
+          "bimestre": 2,
+          "bncc": [
+            "EF07MA08"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "fra declara EF07MA08 no app; catálogo confirmado ainda não lista o código.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-033",
+          "ano": 9,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA12"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "racmul declara EF07MA12; retomada no 9º sem mover módulos.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "lergraf",
@@ -71,7 +111,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-046",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "Nenhum dos três declara EM13MAT102 no app; baseline registra tarefa direta de leitura/inferência.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-065",
+          "ano": 12,
+          "bimestre": 2,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "Mesma evidência do OBJ-046, em retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "med",
@@ -82,7 +148,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-029",
+          "ano": 8,
+          "bimestre": 3,
+          "bncc": [
+            "EF08MA20"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "volume (7º) e med declaram EF08MA20 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "muldiv",
@@ -155,7 +235,57 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-002",
+          "ano": 6,
+          "bimestre": 1,
+          "bncc": [
+            "EF06MA01"
+          ],
+          "natureza": "foco",
+          "status": "sugerido",
+          "evidencia": "Grupo ml-qg-nat-natural-order-line-OBJ-002 no app; código já confirmado no catálogo.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-005",
+          "ano": 6,
+          "bimestre": 2,
+          "bncc": [
+            "EF06MA07"
+          ],
+          "natureza": "foco",
+          "status": "sugerido",
+          "evidencia": "Grupo ml-qg-fraction-order-line-OBJ-005; app declara EF06MA07 em retas, catálogo confirmado ainda só EF06MA01 — promoção do código aguarda decisão docente.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-009",
+          "ano": 6,
+          "bimestre": 3,
+          "bncc": [
+            "EF06MA01"
+          ],
+          "natureza": "foco",
+          "status": "sugerido",
+          "evidencia": "Grupo ml-qg-decimal-measure-line-OBJ-009; código já confirmado no catálogo.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-017",
+          "ano": 7,
+          "bimestre": 2,
+          "bncc": [
+            "EF07MA10"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "Grupo ml-qg-rational-representation-line-OBJ-017; app declara EF07MA10 em retas (6º ano), objetivo no 7º — natureza e promoção do código aguardam decisão docente.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "solidos",
@@ -225,7 +355,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-039",
+          "ano": 9,
+          "bimestre": 4,
+          "bncc": [
+            "EF07MA18"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq e balanca declaram EF07MA18; retomada no 9º.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "angx",
@@ -248,7 +392,34 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-039",
+          "ano": 9,
+          "bimestre": 4,
+          "bncc": [
+            "EF07MA18"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq e balanca declaram EF07MA18; retomada no 9º.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-062",
+          "ano": 12,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA18",
+            "EF09MA09"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq declara EF07MA18 e eq2 declara EF09MA09 no app; retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "equiv",
@@ -259,7 +430,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-026",
+          "ano": 8,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "alg, equiv e notaveis declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-038",
+          "ano": 9,
+          "bimestre": 3,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "alg e equiv declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "alg",
@@ -271,7 +468,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-026",
+          "ano": 8,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "alg, equiv e notaveis declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-038",
+          "ano": 9,
+          "bimestre": 3,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "alg e equiv declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "racmul",
@@ -283,7 +506,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-016",
+          "ano": 7,
+          "bimestre": 2,
+          "bncc": [
+            "EF07MA08"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "fra declara EF07MA08 no app; catálogo confirmado ainda não lista o código.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-033",
+          "ano": 9,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA12"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "racmul declara EF07MA12; retomada no 9º sem mover módulos.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "int",
@@ -359,7 +608,21 @@
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "antecipação declarada; aprofundamento/reforço no uso em sala",
       "posicaoSalaProfAle": "9º ano",
-      "observacaoDecisao": "Manter módulo no 7º ano, sem mover link. Realidade de sala: potenciação ensinada no 9º ano. Códigos EF08MA01/EF08MA02 confirmados; posição do módulo é antecipação declarada em relação ao Guia (8º) e o uso em sala no 9º é aprofundamento/reforço."
+      "observacaoDecisao": "Manter módulo no 7º ano, sem mover link. Realidade de sala: potenciação ensinada no 9º ano. Códigos EF08MA01/EF08MA02 confirmados; posição do módulo é antecipação declarada em relação ao Guia (8º) e o uso em sala no 9º é aprofundamento/reforço.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-025",
+          "ano": 8,
+          "bimestre": 1,
+          "bncc": [
+            "EF08MA02"
+          ],
+          "natureza": "antecipação/reforço",
+          "status": "sugerido",
+          "evidencia": "pot já decidido como antecipação/reforço; radicais sem BNCC declarada no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "prop",
@@ -371,7 +634,57 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-016",
+          "ano": 7,
+          "bimestre": 2,
+          "bncc": [
+            "EF07MA08"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "fra declara EF07MA08 no app; catálogo confirmado ainda não lista o código.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-031",
+          "ano": 8,
+          "bimestre": 4,
+          "bncc": [
+            "EF08MA13"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "prop declara EF08MA13 no app; grandezas cobre variação proporcional.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-036",
+          "ano": 9,
+          "bimestre": 2,
+          "bncc": [
+            "EF09MA08"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "prop declara EF09MA08 no app; regra3c (3ª série) é reforço posterior.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-047",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT314"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "regra3c declara EM13MAT314 (3ª série); grandezas/prop cobrem razão/produto antes.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "sinais",
@@ -405,7 +718,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-053",
+          "ano": 11,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA10"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "sequencias declara EF08MA10 no app; pa/pg aprofundam padrões no EM.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "simetria",
@@ -431,7 +758,21 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "foco do 7º ano + aprofundamento declarado (8º ano)",
-      "observacaoDecisao": "EF07MA30 sustenta o volume de blocos retangulares no 7º ano; EF08MA20 (relação litro/dm³, 8º ano) entra como aprofundamento declarado, sem mover o módulo."
+      "observacaoDecisao": "EF07MA30 sustenta o volume de blocos retangulares no 7º ano; EF08MA20 (relação litro/dm³, 8º ano) entra como aprofundamento declarado, sem mover o módulo.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-029",
+          "ano": 8,
+          "bimestre": 3,
+          "bncc": [
+            "EF08MA20"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "volume (7º) e med declaram EF08MA20 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "area",
@@ -445,7 +786,21 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "progressão declarada (7º→8º)",
-      "observacaoDecisao": "EF07MA31 (dedução de áreas, 7º ano) é base e EF08MA19 (áreas por expressões de cálculo, 8º ano) é o foco do módulo; progressão declarada, sem mover o módulo."
+      "observacaoDecisao": "EF07MA31 (dedução de áreas, 7º ano) é base e EF08MA19 (áreas por expressões de cálculo, 8º ano) é o foco do módulo; progressão declarada, sem mover o módulo.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-023",
+          "ano": 7,
+          "bimestre": 4,
+          "bncc": [
+            "EF07MA32"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "area declara EF07MA32 no app; módulo no 8º ano, objetivo no 7º.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "contagem",
@@ -482,7 +837,21 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "progressão declarada (8º→9º)",
-      "observacaoDecisao": "EF08MA04 sustenta porcentagem no 8º ano; EF09MA05 (percentuais sucessivos e educação financeira, 9º ano) entra como progressão declarada, sem mover o módulo."
+      "observacaoDecisao": "EF08MA04 sustenta porcentagem no 8º ano; EF09MA05 (percentuais sucessivos e educação financeira, 9º ano) entra como progressão declarada, sem mover o módulo.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-036",
+          "ano": 9,
+          "bimestre": 2,
+          "bncc": [
+            "EF09MA08"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "prop declara EF09MA08 no app; regra3c (3ª série) é reforço posterior.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "prob",
@@ -522,7 +891,21 @@
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "antecipação declarada; aprofundamento/reforço no uso em sala",
       "posicaoSalaProfAle": "9º ano",
-      "observacaoDecisao": "Manter módulo no 8º ano, sem mover link. Realidade de sala: produtos notáveis ensinados no 9º ano. Código EF09MA09 confirmado; posição do módulo é antecipação declarada e o uso em sala no 9º é aprofundamento/reforço."
+      "observacaoDecisao": "Manter módulo no 8º ano, sem mover link. Realidade de sala: produtos notáveis ensinados no 9º ano. Código EF09MA09 confirmado; posição do módulo é antecipação declarada e o uso em sala no 9º é aprofundamento/reforço.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-026",
+          "ano": 8,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "alg, equiv e notaveis declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "sist",
@@ -573,7 +956,34 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "vínculo do 9º ano; recorrência no Guia em outra etapa",
-      "observacaoDecisao": "EF09MA09 é habilidade do 9º ano, ano do módulo; a divergência apontada no cruzamento é a recorrência do código em objetivo do Guia de outra etapa, não divergência do vínculo. Módulo mantido no 9º ano."
+      "observacaoDecisao": "EF09MA09 é habilidade do 9º ano, ano do módulo; a divergência apontada no cruzamento é a recorrência do código em objetivo do Guia de outra etapa, não divergência do vínculo. Módulo mantido no 9º ano.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-039",
+          "ano": 9,
+          "bimestre": 4,
+          "bncc": [
+            "EF07MA18"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq e balanca declaram EF07MA18; retomada no 9º.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-062",
+          "ano": 12,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA18",
+            "EF09MA09"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq declara EF07MA18 e eq2 declara EF09MA09 no app; retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "func",
@@ -584,7 +994,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-038",
+          "ano": 9,
+          "bimestre": 3,
+          "bncc": [
+            "EF08MA06"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "alg e equiv declaram EF08MA06 no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "graficos",
@@ -599,7 +1023,33 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "progressão declarada (8º→9º)",
-      "observacaoDecisao": "EF08MA24 (histograma, 8º ano) é base e EF09MA21/EF09MA22 (gráficos na mídia e escolha do tipo de gráfico, 9º ano) são o foco do módulo; progressão declarada, sem mover o módulo."
+      "observacaoDecisao": "EF08MA24 (histograma, 8º ano) é base e EF09MA21/EF09MA22 (gráficos na mídia e escolha do tipo de gráfico, 9º ano) são o foco do módulo; progressão declarada, sem mover o módulo.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-046",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "Nenhum dos três declara EM13MAT102 no app; baseline registra tarefa direta de leitura/inferência.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-065",
+          "ano": 12,
+          "bimestre": 2,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "Mesma evidência do OBJ-046, em retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "mapas",
@@ -637,7 +1087,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-031",
+          "ano": 8,
+          "bimestre": 4,
+          "bncc": [
+            "EF08MA13"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "prop declara EF08MA13 no app; grandezas cobre variação proporcional.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-047",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT314"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "regra3c declara EM13MAT314 (3ª série); grandezas/prop cobrem razão/produto antes.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "semelhanca",
@@ -648,7 +1124,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-036",
+          "ano": 9,
+          "bimestre": 2,
+          "bncc": [
+            "EF09MA08"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "prop declara EF09MA08 no app; regra3c (3ª série) é reforço posterior.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "pit",
@@ -660,7 +1150,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-048",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT308"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "pit (9º) cobre Pitágoras da AE da 1ª série; código EM não declarado no módulo.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "tales",
@@ -694,7 +1198,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-069",
+          "ano": 12,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT101"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "funcexp declara EM13MAT101 no app; catálogo confirmado de funcconc/funcafim já lista EM13MAT101.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "conj",
@@ -715,7 +1233,34 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-062",
+          "ano": 12,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA18",
+            "EF09MA09"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq declara EF07MA18 e eq2 declara EF09MA09 no app; retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-069",
+          "ano": 12,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT101"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "funcexp declara EM13MAT101 no app; catálogo confirmado de funcconc/funcafim já lista EM13MAT101.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "funccomp",
@@ -749,7 +1294,34 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-062",
+          "ano": 12,
+          "bimestre": 1,
+          "bncc": [
+            "EF07MA18",
+            "EF09MA09"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "eq declara EF07MA18 e eq2 declara EF09MA09 no app; retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-069",
+          "ano": 12,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT101"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "funcexp declara EM13MAT101 no app; catálogo confirmado de funcconc/funcafim já lista EM13MAT101.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "inequacao",
@@ -774,7 +1346,21 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "recomposição declarada (origem no Ensino Fundamental)",
-      "observacaoDecisao": "EF09MA03 é habilidade do 9º ano do Ensino Fundamental; no Ensino Médio não há habilidade própria para radicais e expoentes racionais. Vínculo declarado como recomposição de origem EF, sem inventar código EM."
+      "observacaoDecisao": "EF09MA03 é habilidade do 9º ano do Ensino Fundamental; no Ensino Médio não há habilidade própria para radicais e expoentes racionais. Vínculo declarado como recomposição de origem EF, sem inventar código EM.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-025",
+          "ano": 8,
+          "bimestre": 1,
+          "bncc": [
+            "EF08MA02"
+          ],
+          "natureza": "antecipação/reforço",
+          "status": "sugerido",
+          "evidencia": "pot já decidido como antecipação/reforço; radicais sem BNCC declarada no app.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "indices",
@@ -833,7 +1419,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-069",
+          "ano": 12,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT101"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "funcexp declara EM13MAT101 no app; catálogo confirmado de funcconc/funcafim já lista EM13MAT101.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "funclog",
@@ -889,7 +1489,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-053",
+          "ano": 11,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA10"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "sequencias declara EF08MA10 no app; pa/pg aprofundam padrões no EM.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "pg",
@@ -900,7 +1514,21 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-053",
+          "ano": 11,
+          "bimestre": 2,
+          "bncc": [
+            "EF08MA10"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "sequencias declara EF08MA10 no app; pa/pg aprofundam padrões no EM.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "geoesp",
@@ -1084,7 +1712,33 @@
       "revisadoPor": "Prof. Alê",
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "progressão declarada entre etapas (EF→EM)",
-      "observacaoDecisao": "EF09MA08 (proporcionalidade, 9º ano do EF) é base e EM13MAT314 sustenta o uso no Ensino Médio; progressão entre etapas declarada, sem mover o módulo."
+      "observacaoDecisao": "EF09MA08 (proporcionalidade, 9º ano do EF) é base e EM13MAT314 sustenta o uso no Ensino Médio; progressão entre etapas declarada, sem mover o módulo.",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-036",
+          "ano": 9,
+          "bimestre": 2,
+          "bncc": [
+            "EF09MA08"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "prop declara EF09MA08 no app; regra3c (3ª série) é reforço posterior.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-047",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT314"
+          ],
+          "natureza": "fora-do-ano",
+          "status": "sugerido",
+          "evidencia": "regra3c declara EM13MAT314 (3ª série); grandezas/prop cobrem razão/produto antes.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "setorcirc",
@@ -1121,7 +1775,33 @@
       ],
       "status": "confirmado",
       "revisadoPor": "Prof. Alê",
-      "revisadoEm": "2026-12-16"
+      "revisadoEm": "2026-12-16",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-046",
+          "ano": 10,
+          "bimestre": 4,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "Nenhum dos três declara EM13MAT102 no app; baseline registra tarefa direta de leitura/inferência.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        },
+        {
+          "objetivoId": "OBJ-065",
+          "ano": 12,
+          "bimestre": 2,
+          "bncc": [
+            "EM13MAT102"
+          ],
+          "natureza": "retomada",
+          "status": "sugerido",
+          "evidencia": "Mesma evidência do OBJ-046, em retomada na 3ª série.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     },
     {
       "id": "trigret",
@@ -1135,7 +1815,21 @@
       "revisadoEm": "2026-12-16",
       "naturezaVinculo": "reforço declarado",
       "posicaoSalaProfAle": "2ª série",
-      "observacaoDecisao": "Manter módulo na 3ª série, sem mover link. Realidade de sala: trigonometria no triângulo retângulo ensinada na 2ª série. Código EM13MAT308 confirmado; módulo na 3ª série é reforço declarado, com Guia OBJ-048 (1ª) e OBJ-056 (2ª)."
+      "observacaoDecisao": "Manter módulo na 3ª série, sem mover link. Realidade de sala: trigonometria no triângulo retângulo ensinada na 2ª série. Código EM13MAT308 confirmado; módulo na 3ª série é reforço declarado, com Guia OBJ-048 (1ª) e OBJ-056 (2ª).",
+      "vinculosObjetivos": [
+        {
+          "objetivoId": "OBJ-056",
+          "ano": 11,
+          "bimestre": 3,
+          "bncc": [
+            "EM13MAT308"
+          ],
+          "natureza": "reforço",
+          "status": "sugerido",
+          "evidencia": "Já decidido: ensino na 2ª série, módulo trigret na 3ª como reforço; declara EM13MAT308.",
+          "fonte": "Relatório MODULOS_FALTANTES_CURRICULO_PRIORIZADO_2026-12-16 (baseline COBERTO) + reauditoria do app em cf04f4f"
+        }
+      ]
     }
   ]
 }

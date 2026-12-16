@@ -77,3 +77,36 @@ e PR que toque o catálogo ou `tools/`.
 Limite honesto: o validador confere formato e consistência interna.
 "Catálogo válido" não significa vínculo curricular certo — isso é a decisão
 docente registrada em `revisadoPor`/`revisadoEm`.
+
+## `vinculosObjetivos` — registro sugerido objetivo ↔ módulo (2026-12-16)
+
+Campo opcional e aditivo do contrato `/1` (consumidores antigos podem
+ignorá-lo; nenhum `id`, `ano` ou lista `bncc` confirmada muda). Registra os
+18 objetivos do Guia Priorizado que a baseline já marcava COBERTOS por tarefa
+direta de módulo existente, mas sem módulo convergente por código+ano — o que
+faltava era o registro do vínculo, não módulo novo — mais os 4 objetivos do
+módulo `retas` (OBJ-002, OBJ-005, OBJ-009, OBJ-017). São 52 vínculos
+objetivo↔módulo, **todos `status: "sugerido"`**, com `natureza` declarada
+(`foco`, `retomada`, `reforço`, `fora-do-ano`, `antecipação/reforço`),
+`evidencia` e `fonte` por vínculo. Nenhum vínculo nasce aprovado: promover a
+`confirmado` exige decisão docente registrada (`revisadoPor`/`revisadoEm` no
+próprio vínculo), e o validador rejeita sugerido com revisor, vínculo sem
+evidência/fonte, natureza fora do vocabulário e duplicata no mesmo módulo.
+
+### Caso `retas` (EF06MA07 / EF07MA10) — proposta, não decisão
+
+Reauditoria do app em `cf04f4f`: o módulo `retas` já declara
+`bncc: [EF06MA01, EF06MA07, EF07MA10]` no `index.html` e já tem grupos de
+questões estáveis para OBJ-002/005/009/017 (naturais, frações, decimais em
+medida e fração↔decimal no mesmo ponto). O catálogo confirmado, porém, lista
+só `EF06MA01` para `retas` — divergência app × catálogo. Esta proposta
+registra os vínculos como sugeridos e **não** promove EF06MA07/EF07MA10 para
+a lista `bncc` confirmada: EF06MA07 é do próprio ano do módulo (foco
+plausível) e EF07MA10 é do ano seguinte (natureza a declarar, ex.:
+antecipação no 6º com retomada no 7º). A decisão é do Prof. Alê.
+
+Limite registrado: a reauditoria encontrou divergência app × catálogo nos
+códigos declarados de 61 dos 95 módulos (o app declara códigos de recomposição
+e de outros anos que o catálogo confirmado não lista, e vice-versa em poucos
+casos). Corrigir isso em massa seria decisão editorial, não conserto técnico;
+fica fora deste PR e pede revisão lote a lote.
