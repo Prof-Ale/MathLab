@@ -11145,7 +11145,7 @@ function addCurriculumQuestionGroup(moduleId,groupId,objectiveIds,dimensionIds,b
 const ordRel=(a,b)=>`${a} ${relacao(a,b)} ${b}`;
 const fractionCmp=(n,d,m,e)=>Math.sign(n*e-m*d);
 const fracText=(n,d)=>`${n}/${d}`;
-const measureDivision=(level)=>{const [baseCents,parts]=[[640,2],[1260,4],[735,3]][level-1],scale=rnd(1,4),totalCents=baseCents*scale,total=totalCents/100,value=total/parts,unit=pick(['L','kg','m']),fmt=x=>String(Math.round(x*100)/100).replace('.',','),ok=fmt(value)+' '+unit;return mk({q:`Uma fita de ${fmt(total)} ${unit} será dividida igualmente em ${PT.q(parts,'parte')}. Qual medida terá cada parte?`,ok,bad:[[fmt(value*10)+' '+unit,'deslocou a vírgula','Confira a divisão e mantenha a unidade.'],[fmt(total)+' '+unit,'não dividiu a medida','A quantidade total precisa ser dividida em partes iguais.'],[fmt(parts/value)+' '+unit,'inverteu dividendo e divisor','Divida a medida total pelo número de partes.']],fill:()=>fmt(Math.round((value+Math.random())*100)/100)+' '+unit,h:['Escreva a divisão da medida total pelo número de partes.',`Calcule ${fmt(total)} ÷ ${parts} e mantenha a unidade ${unit}.`],e:`${fmt(total)} ÷ ${parts} = ${ok}.`,s:{modo:0,a:total,b:parts}})};
+const measureDivision=(level)=>{const [baseCents,parts]=[[640,2],[1260,4],[735,3]][level-1],scale=rnd(1,4),totalCents=baseCents*scale,total=totalCents/100,value=total/parts,unit=pick(['L','kg','m']),obj={m:'Uma fita de',L:'Um recipiente com',kg:'Um pacote de'}[unit],fmt=x=>String(Math.round(x*100)/100).replace('.',','),ok=fmt(value)+' '+unit;return mk({q:`${obj} ${fmt(total)} ${unit} será ${unit==='m'?'dividida':'dividido'} igualmente em ${PT.q(parts,'parte')}. Qual medida terá cada parte?`,ok,bad:[[fmt(value*10)+' '+unit,'deslocou a vírgula','Confira a divisão e mantenha a unidade.'],[fmt(total)+' '+unit,'não dividiu a medida','A quantidade total precisa ser dividida em partes iguais.'],[fmt(parts/value)+' '+unit,'inverteu dividendo e divisor','Divida a medida total pelo número de partes.']],fill:()=>fmt(Math.round((value+Math.random())*100)/100)+' '+unit,h:['Escreva a divisão da medida total pelo número de partes.',`Calcule ${fmt(total)} ÷ ${parts} e mantenha a unidade ${unit}.`],e:`${fmt(total)} ÷ ${parts} = ${ok}.`,s:{modo:0,a:total,b:parts}})};
 
 addCurriculumQuestionGroup('nat','ml-qg-nat-place-value-compose-v1',['OBJ-001'],['OBJ-001-D01'],['EF06MA02'],()=>{const t=[rnd(1,9),rnd(1,9),rnd(1,9)],ok=t[0]*1000+t[1]*100+t[2],fmt=n=>n.toLocaleString('pt-BR');return mk({q:`Forme o número com ${PT.q(t[0],'milhar')}, ${PT.q(t[1],'centena')}, nenhuma dezena e ${PT.q(t[2],'unidade')}.`,ok:fmt(ok),bad:[[fmt(ok+10),'colocou unidades na dezena','A ordem das dezenas está vazia.'],[fmt(t[0]*100+t[1]*10+t[2]),'deslocou as ordens','Milhares valem 1.000 cada um.']],fill:()=>fmt(rnd(1000,9000)),h:['Escreva cada parcela de acordo com a ordem.','Some milhares, centenas e unidades; dezenas valem zero.'],e:`${t[0]} × 1.000 + ${t[1]} × 100 + ${t[2]} = ${fmt(ok)}.`,s:{d3:t[0],d2:t[1],d1:0,d0:t[2]}})});
 addCurriculumQuestionGroup('nat','ml-qg-nat-place-value-decompose-v1',['OBJ-001'],['OBJ-001-D02'],['EF06MA02'],()=>{const ds=[rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9)],n=ds[0]*1000+ds[1]*100+ds[2]*10+ds[3],ok=`${ds[0]*1000} + ${ds[1]*100} + ${ds[2]*10} + ${ds[3]}`;return mk({q:`Decomponha ${n.toLocaleString('pt-BR')} em milhares, centenas, dezenas e unidades.`,ok,bad:[[`${ds[0]*1000} + ${ds[1]*10} + ${ds[2]*100} + ${ds[3]}`,'trocou centenas e dezenas','Cada algarismo mantém o valor da sua coluna.'],[`${ds[0]*1000} + ${ds[1]*100} + ${ds[2]*10}`,'omitiu as unidades','Inclua todas as ordens.']],fill:()=>String(n),h:['Leia cada algarismo na coluna correspondente.','Multiplique por 1.000, 100, 10 ou 1 e some.'],e:`${n} = ${ok}.`,s:{d3:ds[0],d2:ds[1],d1:ds[2],d0:ds[3]}})});
@@ -11191,6 +11191,106 @@ addCurriculumQuestionGroup('indices','ml-qg-rate-process-OBJ-041',['OBJ-041'],['
 addCurriculumQuestionGroup('indices','ml-qg-index-algebra-model-OBJ-041',['OBJ-041'],['OBJ-041-D02'],['EM13MAT104'],indexModel);
 addCurriculumQuestionGroup('indices','ml-qg-rate-process-OBJ-061',['OBJ-061'],['OBJ-061-D01'],['EM13MAT104'],rateQuestion);
 addCurriculumQuestionGroup('indices','ml-qg-index-algebra-model-OBJ-061',['OBJ-061'],['OBJ-061-D02'],['EM13MAT104'],indexModel);
+
+
+/* ===== EXTENSÕES PRIORIZADAS 2026-12-16 (candidatos 1, 2, 4, 6, 7 do relatório
+   de módulos faltantes; grupos novos anexados ao fim de cada nível, sem mover
+   geradores, ids ou progresso existentes) ===== */
+const fmtDec2=x=>String(Math.round(x*100)/100).replace('.',',');
+const fmtMoney=c=>`R$ ${Math.floor(c/100)},${String(c%100).padStart(2,'0')}`;
+// 1) Reta numérica: ordenar três racionais em representações mistas (OBJ-005/009/017)
+addCurriculumQuestionGroup('retas','ml-qg-rational-order-three-OBJ-017',['OBJ-005','OBJ-009','OBJ-017'],['OBJ-017-D02'],['EF06MA07','EF07MA10'],level=>{
+  const pool=level===1?[[1,2],[3,4],[1,5],[2,5],[3,10],[7,10],[9,10],[1,4]]
+    :level===2?[[2,3],[5,6],[3,8],[7,8],[4,5],[1,6],[5,12],[11,12]]
+    :[[3,2],[7,4],[5,3],[9,5],[11,6],[13,8],[7,5],[17,10]];
+  const idx=[];while(idx.length<3){const i=rnd(0,pool.length-1);if(!idx.includes(i))idx.push(i)}
+  const vals=idx.map(i=>pool[i]);
+  const txt=vals.map(([n,d],i)=>i===1?fmtDec2(n/d):`${n}/${d}`);
+  const order=[0,1,2].sort((a,b)=>vals[a][0]/vals[a][1]-vals[b][0]/vals[b][1]);
+  const ok=order.map(i=>txt[i]).join(' < ');
+  const rev=order.slice().reverse().map(i=>txt[i]).join(' < ');
+  const swap=[order[1],order[0],order[2]].map(i=>txt[i]).join(' < ');
+  return mk({q:`Na reta numérica, ordene do menor para o maior: ${txt.join(', ')}.`,ok,
+    bad:[[rev,'ordenou do maior para o menor','Na reta, os valores crescem da esquerda para a direita.'],
+         [swap,'comparou só numeradores ou só a escrita decimal','Converta tudo para decimal ou compare frações equivalentes antes de ordenar.']],
+    fill:()=>[order[0],order[2],order[1]].map(i=>txt[i]).join(' < '),
+    h:['Converta cada número para a forma decimal.','Marque os três pontos na reta e leia da esquerda para a direita.'],
+    e:`Em decimal: ${vals.map(([n,d])=>fmtDec2(n/d)).join(', ')}. Logo, ${ok}.`,
+    s:{modo:1,a:vals[0][0],d:vals[0][1],b:vals[2][0],e:vals[2][1]}})});
+// 1b) Reta numérica: zoom entre inteiros consecutivos (OBJ-009/017)
+addCurriculumQuestionGroup('retas','ml-qg-decimal-zoom-integers-OBJ-009',['OBJ-009','OBJ-017'],['OBJ-009-D02'],['EF06MA01','EF07MA10'],level=>{
+  const n=rnd(1,8),d=rnd(1,9),x=n+d/10;
+  return mk({q:`Ampliando a reta numérica, o ponto ${fmtDec2(x)} fica entre quais números inteiros consecutivos?`,
+    ok:`Entre ${n} e ${n+1}`,
+    bad:[[ `Entre ${n-1} e ${n}`,'usou a parte decimal como inteiro anterior','A parte inteira de '+fmtDec2(x)+' é '+n+'.'],
+         [`Entre ${n+1} e ${n+2}`,'arredondou antes de localizar','Localizar na reta não é arredondar: o ponto está antes de '+(n+1)+'.']],
+    fill:()=>`Entre ${n} e ${n+2}`,
+    h:['Separe a parte inteira da parte decimal.','O ponto está depois da parte inteira e antes do inteiro seguinte.'],
+    e:`${n} < ${fmtDec2(x)} < ${n+1}.`,s:{modo:2,a:Math.round(x*10),b:n*10}})});
+// 2) Operações decimais em grandezas e medidas: preço unitário (OBJ-010/040/060)
+addCurriculumQuestionGroup('med','ml-qg-decimal-unit-price-OBJ-010',['OBJ-010','OBJ-040','OBJ-060'],['OBJ-010-D01'],['EF06MA11','EM13MAT103'],level=>{
+  const qty=[2,4,5][level-1]*rnd(1,3),unitCents=rnd(120,980),totalCents=qty*unitCents;
+  const item=pick(['pacotes de arroz','garrafas de suco','cadernos','metros de tecido']);
+  return mk({q:`${qty} ${item} custam ${fmtMoney(totalCents)} no total. Quanto custa cada unidade?`,
+    ok:fmtMoney(unitCents),
+    bad:[[fmtMoney(totalCents),'repetiu o preço total','O total precisa ser dividido pela quantidade.'],
+         [fmtMoney(totalCents+unitCents),'somou uma unidade ao total em vez de dividir','Confira a ordem de grandeza: cada unidade custa menos que o total.']],
+    fill:()=>fmtMoney(totalCents+2*unitCents),
+    h:['Divida o preço total pela quantidade de unidades.',`Calcule ${fmtMoney(totalCents)} ÷ ${qty}.`],
+    e:`${fmtMoney(totalCents)} ÷ ${qty} = ${fmtMoney(unitCents)} por unidade.`})});
+// 2b) Troco com decimais em contexto de compra (OBJ-010/040/060)
+addCurriculumQuestionGroup('med','ml-qg-decimal-change-OBJ-010',['OBJ-010','OBJ-040','OBJ-060'],['OBJ-010-D02'],['EF06MA11','EM13MAT103'],level=>{
+  const pay=[2000,5000,10000][level-1];let priceCents=rnd(350,pay-150);while(priceCents*2===pay)priceCents=rnd(350,pay-150);const change=pay-priceCents;
+  return mk({q:`Uma compra custou ${fmtMoney(priceCents)} e foi paga com ${fmtMoney(pay)}. Qual é o troco?`,
+    ok:fmtMoney(change),
+    bad:[[fmtMoney(priceCents),'repetiu o preço da compra','Troco é a diferença entre o valor pago e o preço.'],
+         [fmtMoney(pay),'repetiu o valor pago','Subtraia o preço do valor pago para achar o troco.']],
+    fill:()=>fmtMoney(pay+100),
+    h:['Troco = valor pago − preço da compra.',`Calcule ${fmtMoney(pay)} − ${fmtMoney(priceCents)}.`],
+    e:`${fmtMoney(pay)} − ${fmtMoney(priceCents)} = ${fmtMoney(change)}.`})});
+// 2c) Estimativa antes do cálculo exato (OBJ-010)
+addCurriculumQuestionGroup('dec','ml-qg-decimal-estimate-OBJ-010',['OBJ-010'],['OBJ-010-D02'],['EF06MA11'],level=>{
+  const a=rnd(1,8)*10+rnd(6,9),b=rnd(1,8)*10+rnd(6,9),est=Math.round(a/10)*10+Math.round(b/10)*10;
+  return mk({q:`Antes de calcular exatamente, estime ${fmtDec2(a/10)} + ${fmtDec2(b/10)} arredondando cada parcela para o inteiro mais próximo. Qual é a estimativa?`,
+    ok:String(est/10).replace('.',','),
+    bad:[[fmtDec2((a+b)/10),'calculou o valor exato, não a estimativa pedida','A estimativa arredonda cada parcela antes de somar.'],
+         [String((Math.floor(a/10)+Math.floor(b/10))).replace('.',','),'truncou as parcelas em vez de arredondar','Arredonde para o inteiro mais próximo: parte decimal maior ou igual a 5 sobe.']],
+    fill:()=>String((est+30)/10).replace('.',','),
+    h:['Arredonde cada parcela para o inteiro mais próximo.','Some os valores arredondados.'],
+    e:`${fmtDec2(a/10)} ≈ ${Math.round(a/10)} e ${fmtDec2(b/10)} ≈ ${Math.round(b/10)}; estimativa ${Math.round(a/10)} + ${Math.round(b/10)} = ${est/10}.`})});
+// 4) Malhas, mapas e deslocamento: escala simples de mapa (OBJ-034/036)
+addCurriculumQuestionGroup('mapas','ml-qg-map-scale-OBJ-034',['OBJ-034','OBJ-036'],['OBJ-034-D02'],['EF06MA28','EF09MA08'],level=>{
+  const k=[2,5,10][level-1]*rnd(1,4);let cm=rnd(2,12);while(cm===k)cm=rnd(2,12);
+  return mk({q:`Em um mapa, cada 1 cm corresponde a ${k} km no terreno. Dois lugares distam ${cm} cm no mapa. Qual é a distância real entre eles?`,
+    ok:`${cm*k} km`,
+    bad:[[`${cm} km`,'usou a medida do mapa como distância real','A escala amplia a medida do mapa para o terreno.'],
+         [`${k} km`,'repetiu o valor da escala','Multiplique a distância no mapa pelo valor de cada centímetro.']],
+    fill:()=>`${cm*k+k} km`,
+    h:['Cada centímetro do mapa vale '+k+' km.',`Calcule ${cm} × ${k}.`],
+    e:`${cm} cm × ${k} km/cm = ${cm*k} km.`})});
+// 7) Índices e taxas: densidade, velocidade média e consumo (dados fictícios declarados; OBJ-041/061)
+addCurriculumQuestionGroup('indices','ml-qg-rate-density-speed-OBJ-041',['OBJ-041','OBJ-061'],['OBJ-041-D01'],['EM13MAT104'],level=>{
+  const ctx=[['Em uma cidade fictícia, vivem {T} habitantes em {D} km². Qual é a densidade demográfica?','hab/km²'],
+             ['Um ônibus fictício percorre {T} km em {D} horas, mantendo o ritmo. Qual é a velocidade média?','km/h'],
+             ['Um carro fictício percorre {T} km com {D} litros de combustível. Qual é o consumo médio?','km/L']][level-1];
+  const den=rnd(2,12);let rate=rnd(4,90);while(rate===den)rate=rnd(4,90);const total=den*rate;
+  return mk({q:ctx[0].replace('{T}',total).replace('{D}',den),
+    ok:`${rate} ${ctx[1]}`,
+    bad:[[`${total} ${ctx[1]}`,'repetiu o total sem dividir pela referência','Taxa é a razão entre a quantidade e a referência (área, tempo ou litros).'],
+         [`${den} ${ctx[1]}`,'repetiu a referência sem calcular a razão',`Divida ${total} por ${den}.`]],
+    fill:()=>`${total+den} ${ctx[1]}`,
+    h:['Identifique a quantidade e a referência da taxa.',`Calcule ${total} ÷ ${den} e mantenha a unidade ${ctx[1]}.`],
+    e:`${total} ÷ ${den} = ${rate} ${ctx[1]}. (Dados fictícios, só para o cálculo.)`})});
+// 6) Área no plano/malha: polígono em L por decomposição (OBJ-028/035)
+addCurriculumQuestionGroup('area','ml-qg-coordinate-lshape-area-OBJ-028',['OBJ-028','OBJ-035'],['OBJ-028-D02'],['EF08MA19','EF09MA16'],level=>{
+  const W=rnd(6,12),H=rnd(5,10),a=rnd(2,W-3),b=rnd(2,H-2),area=W*H-a*b;
+  return mk({q:`Em uma malha quadriculada, um terreno em forma de L cabe em um retângulo de ${W} por ${H} unidades, mas falta um retângulo de ${a} por ${b} unidades em um canto. Qual é a área do terreno, em unidades quadradas?`,
+    ok:String(area),
+    bad:[[String(W*H),'ignorou o canto que falta','A área em L é a do retângulo maior menos a do canto retirado.'],
+         [String(W*H+a*b),'somou o canto em vez de subtrair','O canto não faz parte do terreno: subtraia a área dele.']],
+    fill:()=>String(area+a),
+    h:['Calcule a área do retângulo que envolve o L.','Subtraia a área do retângulo que falta no canto.'],
+    e:`${W} × ${H} − ${a} × ${b} = ${W*H} − ${a*b} = ${area} unidades quadradas.`})});
 
 function placeCurriculumModuleAfter(moduleId,anchorId){const from=MODS.findIndex(m=>m.id===moduleId),to=MODS.findIndex(m=>m.id===anchorId);if(from<0||to<0)return;const [module]=MODS.splice(from,1),anchor=MODS.findIndex(m=>m.id===anchorId);MODS.splice(anchor+1,0,module)}
 placeCurriculumModuleAfter('retas','nat');
