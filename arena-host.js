@@ -114,7 +114,9 @@ function urlAluno(){
   u.search='';u.hash='';return u.href;
 }
 const urlComCodigo=()=>urlAluno()+'?c='+LV.cod;
-const urlCurta=()=>urlAluno().replace(/^https?:\/\//,'').replace(/\/$/,'');
+// Só exibição: o aluno lê o domínio com acento; o QR segue com a URL real.
+const urlCurta=()=>urlAluno().replace(/^https?:\/\//,'').replace(/\/$/,'')
+  .replace('xn--mathlabeducao-7eb3d.com.br','mathlabeducação.com.br');
 function erroTela(msg,detalhe,botoes){
   clearInterval(LV&&LV.timer);
   $('arMain').innerHTML=`<section class="ar-box" aria-labelledby="arT"><h2 id="arT" tabindex="-1">${esc(msg)}</h2>${detalhe?`<p>${esc(detalhe)}</p>`:''}
